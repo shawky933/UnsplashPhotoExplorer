@@ -11,7 +11,7 @@ import SwiftUI
 struct UnsplashPhotoExplorerApp: App {
     var body: some Scene {
         WindowGroup {
-            SearchView(viewModel: SearchViewModel())
+            SearchView(viewModel: SearchViewModel(loader: RemoteSearchLoader()))
         }
     }
 }

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		F7F8F16C2ED394E10027ACF2 /* SearchLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F8F16B2ED394E10027ACF2 /* SearchLoader.swift */; };
+		F7F8F16E2ED3971B0027ACF2 /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F8F16D2ED3971B0027ACF2 /* HTTPClient.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -24,6 +25,7 @@
 		F7F8F13B2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UnsplashPhotoExplorer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7F8F1482ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnsplashPhotoExplorerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7F8F16B2ED394E10027ACF2 /* SearchLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchLoader.swift; sourceTree = "<group>"; };
+		F7F8F16D2ED3971B0027ACF2 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -60,6 +62,7 @@
 		F7F8F1322ED2EEBD0027ACF2 = {
 			isa = PBXGroup;
 			children = (
+				F7F8F16D2ED3971B0027ACF2 /* HTTPClient.swift */,
 				F7F8F16B2ED394E10027ACF2 /* SearchLoader.swift */,
 				F7F8F13D2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */,
 				F7F8F14B2ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests */,
@@ -185,6 +188,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F7F8F16E2ED3971B0027ACF2 /* HTTPClient.swift in Sources */,
 				F7F8F16C2ED394E10027ACF2 /* SearchLoader.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

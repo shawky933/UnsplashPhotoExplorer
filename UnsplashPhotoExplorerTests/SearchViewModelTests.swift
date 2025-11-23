@@ -20,6 +20,16 @@ struct SearchViewModelTests {
         #expect(loader.receivedQueries.isEmpty)
     }
 
+    @MainActor @Test func searchPhotos_callsLoaderWithRightQuery() async {
+        let loader = SearchLoaderSpy()
+        let sut = SearchViewModel(loader: loader)
+        sut.query = "Nature"
+
+        await sut.searchPhotos()
+
+        #expect(loader.receivedQueries == ["Nature"])
+    }
+
     @Test func searchPhotos_stateChangeToErrorOnLoaderError() async {
         let loader = SearchLoaderSpy()
         loader.errorToThrow = NSError(domain: "Test", code: 0)
@@ -45,6 +55,7 @@ struct SearchViewModelTests {
         let isEmpty = if case .empty = await sut.state { true } else { false }
         #expect(isEmpty, "Expected state to be empty")
     }
+
 
     // MARK: - Helpers
     private class SearchLoaderSpy: SearchLoader {

@@ -10,8 +10,8 @@ import Combine
 
 @Observable
 class SearchViewModel {
-    @Published var query: String = ""
-    @Published private(set) var searchResults: [SearchPhoto] = []
+    var query: String = ""
+    var searchResults: [SearchPhoto] = []
 }
 
 struct SearchPhoto {

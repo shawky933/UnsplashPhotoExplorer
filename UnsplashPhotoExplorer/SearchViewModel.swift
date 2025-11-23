@@ -49,10 +49,3 @@ struct SearchResponse: Decodable {
         let name: String
     }
 }
-
-struct SearchPhoto {
-    let id: String
-    let url: URL
-    let description: String?
-    let authorName: String
-}

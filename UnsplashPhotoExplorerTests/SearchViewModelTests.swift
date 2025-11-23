@@ -56,6 +56,20 @@ struct SearchViewModelTests {
         #expect(isEmpty, "Expected state to be empty")
     }
 
+    @MainActor @Test func searchPhotos_stateChangesToResultsOnNonEmptyResult() async {
+        let loader = SearchLoaderSpy()
+        let expectedResults = [
+            UnsplashPhotoExplorer.SearchPhoto(id: "1", url: URL(string: "https://example.com/1")!, description: "A photo", authorName: "Author 1")
+        ]
+        loader.resultsToLoad = expectedResults
+        let sut = SearchViewModel(loader: loader)
+
+        await sut.searchPhotos()
+
+        let isResults = if case .results = sut.state { true } else { false }
+        #expect(isResults, "Expected state to be results")
+        #expect(sut.searchResults == expectedResults)
+    }
 
     // MARK: - Helpers
     private class SearchLoaderSpy: SearchLoader {
@@ -70,5 +84,14 @@ struct SearchViewModelTests {
             receivedQueries.append(query)
             return resultsToLoad
         }
+    }
+}
+
+extension SearchPhoto: @retroactive Equatable {
+    public static func == (lhs: SearchPhoto, rhs: SearchPhoto) -> Bool {
+        return lhs.id == rhs.id &&
+               lhs.url == rhs.url &&
+               lhs.description == rhs.description &&
+               lhs.authorName == rhs.authorName
     }
 }

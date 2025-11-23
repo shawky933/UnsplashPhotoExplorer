@@ -33,17 +33,29 @@ struct SearchViewModelTests {
         #expect(isError, "Expected state to be error")
     }
 
+    @Test func searchPhotos_stateChangesToEmptyOnEmptyResult() async {
+        let loader = SearchLoaderSpy()
+        loader.resultsToLoad = []
+        let sut = await SearchViewModel(loader: loader)
+
+        await sut.searchPhotos()
+
+        let isEmpty = if case .empty = await sut.state { true } else { false }
+        #expect(isEmpty, "Expected state to be empty")
+    }
+
     // MARK: - Helpers
     private class SearchLoaderSpy: SearchLoader {
         var receivedQueries: [String] = []
         var errorToThrow: Error?
+        var resultsToLoad: [UnsplashPhotoExplorer.SearchPhoto] = []
 
         func loadResults(for query: String) async throws -> [UnsplashPhotoExplorer.SearchPhoto] {
             if let error = errorToThrow {
                 throw error
             }
             receivedQueries.append(query)
-            return []
+            return resultsToLoad
         }
     }
 }

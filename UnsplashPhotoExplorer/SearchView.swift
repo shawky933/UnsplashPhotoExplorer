@@ -12,10 +12,13 @@ struct SearchView: View {
     @State var viewModel: SearchViewModel
 
     var body: some View {
-        List {
-
+        NavigationStack {
+            List {
+                
+            }
+            .searchable(text: $viewModel.query)
+            .navigationTitle("Search Photos")
         }
-        .searchable(text: $viewModel.query)
     }
 }
 

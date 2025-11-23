@@ -49,5 +49,5 @@ struct SearchView: View {
 }
 
 #Preview {
-    SearchView(viewModel: SearchViewModel(loader: RemoteSearchLoader()))
+    SearchView(viewModel: SearchViewModel(loader: RemoteSearchLoader(client: URLSessionHTTPClient())))
 }

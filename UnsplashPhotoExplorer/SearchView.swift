@@ -15,7 +15,7 @@ struct SearchView: View {
         NavigationStack {
             List(viewModel.searchResults, id: \.id) { photo in
                 HStack {
-                    AsyncImage(url: URL(string: photo.url)) { image in
+                    AsyncImage(url: photo.url) { image in
                         image
                             .resizable()
                             .scaledToFill()
@@ -27,15 +27,23 @@ struct SearchView: View {
                     }
 
                     VStack(alignment: .leading) {
-                        Text(photo.description)
+                        Text(photo.description ?? "No description")
+                            .lineLimit(1)
+                            .truncationMode(.tail)
                         Text(photo.authorName)
                             .foregroundStyle(.gray)
                     }
                 }
 
             }
-            .searchable(text: $viewModel.query)
             .navigationTitle("Search Photos")
+            .searchable(text: $viewModel.query)
+            .onSubmit(of: .search) {
+                Task {
+                    await viewModel.searchPhotos()
+                    print("done")
+                }
+            }
         }
     }
 }

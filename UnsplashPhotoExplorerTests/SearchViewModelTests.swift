@@ -13,8 +13,10 @@ struct SearchViewModelTests {
 
     @Test func init_doesNotCallLoader() {
         let loader = SearchLoaderSpy()
-        _ = SearchViewModel(loader: loader)
+        let sut = SearchViewModel(loader: loader)
 
+        let isInitial = if case .initial = sut.state { true } else { false }
+        #expect(isInitial)
         #expect(loader.receivedQueries.isEmpty)
     }
 

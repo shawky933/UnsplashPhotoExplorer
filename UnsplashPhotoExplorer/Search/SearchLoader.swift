@@ -23,7 +23,6 @@ final class RemoteSearchLoader: SearchLoader {
 
     func loadResults(for query: String) async throws -> [SearchPhoto] {
         let (data, response) = try await client.get(from: url(query))
-        let responseObject = try JSONDecoder().decode(SearchResponse.self, from: data)
-        return SearchPhotoMapper.toSearchPhotos(responseObject)
+        return try SearchPhotoMapper.map(data: data, from: response)
     }
 }

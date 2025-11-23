@@ -14,19 +14,11 @@
 			remoteGlobalIDString = F7F8F13A2ED2EEBD0027ACF2;
 			remoteInfo = UnsplashPhotoExplorer;
 		};
-		F7F8F1532ED2EEBF0027ACF2 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F7F8F1332ED2EEBD0027ACF2 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = F7F8F13A2ED2EEBD0027ACF2;
-			remoteInfo = UnsplashPhotoExplorer;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		F7F8F13B2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UnsplashPhotoExplorer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7F8F1482ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnsplashPhotoExplorerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		F7F8F1522ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnsplashPhotoExplorerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -38,11 +30,6 @@
 		F7F8F14B2ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = UnsplashPhotoExplorerTests;
-			sourceTree = "<group>";
-		};
-		F7F8F1552ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = UnsplashPhotoExplorerUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -62,13 +49,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F7F8F14F2ED2EEBF0027ACF2 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -77,7 +57,6 @@
 			children = (
 				F7F8F13D2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */,
 				F7F8F14B2ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests */,
-				F7F8F1552ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests */,
 				F7F8F13C2ED2EEBD0027ACF2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -87,7 +66,6 @@
 			children = (
 				F7F8F13B2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer.app */,
 				F7F8F1482ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests.xctest */,
-				F7F8F1522ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -140,29 +118,6 @@
 			productReference = F7F8F1482ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		F7F8F1512ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = F7F8F1622ED2EEBF0027ACF2 /* Build configuration list for PBXNativeTarget "UnsplashPhotoExplorerUITests" */;
-			buildPhases = (
-				F7F8F14E2ED2EEBF0027ACF2 /* Sources */,
-				F7F8F14F2ED2EEBF0027ACF2 /* Frameworks */,
-				F7F8F1502ED2EEBF0027ACF2 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				F7F8F1542ED2EEBF0027ACF2 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				F7F8F1552ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests */,
-			);
-			name = UnsplashPhotoExplorerUITests;
-			packageProductDependencies = (
-			);
-			productName = UnsplashPhotoExplorerUITests;
-			productReference = F7F8F1522ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -177,10 +132,6 @@
 						CreatedOnToolsVersion = 26.1.1;
 					};
 					F7F8F1472ED2EEBF0027ACF2 = {
-						CreatedOnToolsVersion = 26.1.1;
-						TestTargetID = F7F8F13A2ED2EEBD0027ACF2;
-					};
-					F7F8F1512ED2EEBF0027ACF2 = {
 						CreatedOnToolsVersion = 26.1.1;
 						TestTargetID = F7F8F13A2ED2EEBD0027ACF2;
 					};
@@ -202,7 +153,6 @@
 			targets = (
 				F7F8F13A2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */,
 				F7F8F1472ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests */,
-				F7F8F1512ED2EEBF0027ACF2 /* UnsplashPhotoExplorerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -216,13 +166,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		F7F8F1462ED2EEBF0027ACF2 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F7F8F1502ED2EEBF0027ACF2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -246,13 +189,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F7F8F14E2ED2EEBF0027ACF2 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -260,11 +196,6 @@
 			isa = PBXTargetDependency;
 			target = F7F8F13A2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */;
 			targetProxy = F7F8F1492ED2EEBF0027ACF2 /* PBXContainerItemProxy */;
-		};
-		F7F8F1542ED2EEBF0027ACF2 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = F7F8F13A2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */;
-			targetProxy = F7F8F1532ED2EEBF0027ACF2 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -400,11 +331,13 @@
 				DEVELOPMENT_TEAM = 88NFK473UK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Unsplash;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -413,6 +346,10 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.elhanak.UnsplashPhotoExplorer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -432,11 +369,13 @@
 				DEVELOPMENT_TEAM = 88NFK473UK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Unsplash;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -445,6 +384,10 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.elhanak.UnsplashPhotoExplorer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -462,11 +405,15 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 88NFK473UK;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.elhanak.UnsplashPhotoExplorerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -484,57 +431,21 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 88NFK473UK;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.elhanak.UnsplashPhotoExplorerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/UnsplashPhotoExplorer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/UnsplashPhotoExplorer";
-			};
-			name = Release;
-		};
-		F7F8F1632ED2EEBF0027ACF2 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 88NFK473UK;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.elhanak.UnsplashPhotoExplorerUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = UnsplashPhotoExplorer;
-			};
-			name = Debug;
-		};
-		F7F8F1642ED2EEBF0027ACF2 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 88NFK473UK;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.elhanak.UnsplashPhotoExplorerUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = UnsplashPhotoExplorer;
 			};
 			name = Release;
 		};
@@ -564,15 +475,6 @@
 			buildConfigurations = (
 				F7F8F1602ED2EEBF0027ACF2 /* Debug */,
 				F7F8F1612ED2EEBF0027ACF2 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		F7F8F1622ED2EEBF0027ACF2 /* Build configuration list for PBXNativeTarget "UnsplashPhotoExplorerUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				F7F8F1632ED2EEBF0027ACF2 /* Debug */,
-				F7F8F1642ED2EEBF0027ACF2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

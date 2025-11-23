@@ -11,7 +11,7 @@ protocol SearchLoader {
     func loadResults(for query: String) async throws -> [SearchPhoto]
 }
 
-class RemoteSearchLoader: SearchLoader {
+final class RemoteSearchLoader: SearchLoader {
     func loadResults(for query: String) async throws -> [SearchPhoto] {
         let url = URL(string: "https://api.unsplash.com/search/photos")!
             .appending(queryItems: [.init(name: "query", value: query)])

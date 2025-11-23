@@ -26,6 +26,4 @@ final class RemoteSearchLoader: SearchLoader {
         let responseObject = try JSONDecoder().decode(SearchResponse.self, from: data)
         return SearchPhotoMapper.toSearchPhotos(responseObject)
     }
-
-
 }

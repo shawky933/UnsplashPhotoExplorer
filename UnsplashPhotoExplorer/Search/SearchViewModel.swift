@@ -11,6 +11,7 @@ import Combine
 @Observable
 class SearchViewModel {
     var query: String = ""
+    var state: State = .initial
     var searchResults: [SearchPhoto] = []
 
     private let loader: SearchLoader
@@ -21,9 +22,24 @@ class SearchViewModel {
 
     func searchPhotos() async {
         do {
+            state = .loading
             searchResults = try await loader.loadResults(for: query)
+            guard !searchResults.isEmpty else {
+                state = .empty
+                return
+            }
+
+            state = .results
         } catch {
-            print("ERROR!", error)
+            state = .error(error.localizedDescription)
         }
+    }
+
+    enum State {
+        case initial
+        case loading
+        case results
+        case empty
+        case error(String)
     }
 }

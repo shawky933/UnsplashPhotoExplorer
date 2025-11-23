@@ -9,16 +9,16 @@ import SwiftUI
 
 struct SearchView: View {
 
-    @State private var searchText: String = ""
+    @State var viewModel: SearchViewModel
 
     var body: some View {
         List {
 
         }
-        .searchable(text: $searchText)
+        .searchable(text: $viewModel.query)
     }
 }
 
 #Preview {
-    SearchView()
+    SearchView(viewModel: SearchViewModel())
 }

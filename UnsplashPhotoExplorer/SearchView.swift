@@ -49,5 +49,9 @@ struct SearchView: View {
 }
 
 #Preview {
-    SearchView(viewModel: SearchViewModel(loader: RemoteSearchLoader(client: URLSessionHTTPClient())))
+    let urlFunction = { query in
+        URL(string: "https://api.unsplash.com/search/photos")!
+            .appending(queryItems: [.init(name: "query", value: query)])
+    }
+    SearchView(viewModel: SearchViewModel(loader: RemoteSearchLoader(url: urlFunction, client: URLSessionHTTPClient())))
 }

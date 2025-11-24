@@ -9,15 +9,13 @@ import SwiftUI
 
 struct SearchWithDetailsView: View {
 
-    let searchViewModel: SearchViewModel
-    let photoDetailViewModel: PhotoDetailViewModel
     @State private var selectedPhotoID: String?
 
     var body: some View {
         NavigationSplitView {
-            SearchView(selectedPhotoID: $selectedPhotoID, viewModel: searchViewModel)
+            SearchView(selectedPhotoID: $selectedPhotoID)
         } detail: {
-            PhotoDetailView(photoID: $selectedPhotoID, viewModel: photoDetailViewModel)
+            PhotoDetailView(photoID: $selectedPhotoID)
         }
     }
 }

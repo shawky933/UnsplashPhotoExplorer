@@ -11,7 +11,7 @@ import SwiftUI
 struct PhotoDetailView: View {
 
     @Binding var photoID: String?
-    @State var viewModel: PhotoDetailViewModel
+    @Environment(PhotoDetailViewModel.self) private var viewModel
 
     var body: some View {
         Group {
@@ -73,18 +73,5 @@ struct PhotoDetailView: View {
 
 // MARK: - Preview
 #Preview {
-    let authorLikesStore = AuthorLikesInMemoryStore()
-    PhotoDetailView(
-        photoID: .constant("xg8z_KhSorQ"),
-        viewModel: PhotoDetailViewModel(
-            loader: RemotePhotoDetailLoader(
-                url: { id in
-                    URL(string: "https://api.unsplash.com/photos/\(id)")!
-                },
-                client: URLSessionHTTPClient()
-            ),
-            authorLikesLoader: authorLikesStore,
-            authorLikesSaver: authorLikesStore
-        )
-    )
+    PhotoDetailView(photoID: .constant("xg8z_KhSorQ"))
 }

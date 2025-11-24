@@ -9,33 +9,22 @@ import SwiftUI
 
 struct UnsplashTabView: View {
 
-    private let client: HTTPClient = URLSessionHTTPClient()
-    private var authorLikesStore = AuthorLikesInMemoryStore()
+    @Environment(UnsplashTabViewModel.self) private var viewModel
 
     var body: some View {
         TabView {
             Tab("Search", systemImage: "magnifyingglass") {
-                SearchWithDetailsView(
-                    searchViewModel: SearchViewModel(
-                        loader: RemoteSearchLoader(url: URLBuilder.search(_:_:), client: client)
-                    ),
-                    photoDetailViewModel: PhotoDetailViewModel(
-                        loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client),
-                        authorLikesLoader: authorLikesStore,
-                        authorLikesSaver: authorLikesStore
-                    )
-                )
+                SearchWithDetailsView()
             }
 
-            if !authorLikesStore.getLikedAuthors().isEmpty {
+            if viewModel.isFavoriteAuthorsTabVisible {
                 Tab("Liked Authors", systemImage: "heart.fill") {
-                    FavoriteAuthorsView(
-                        viewModel: FavoriteAuthorsViewModel(
-                            authorLikesLoader: authorLikesStore
-                        )
-                    )
+                    FavoriteAuthorsView()
                 }
             }
+        }
+        .onAppear {
+            viewModel.loadData()
         }
     }
 }

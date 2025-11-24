@@ -9,7 +9,7 @@ import SwiftUI
 
 struct FavoriteAuthorsView: View {
 
-    @State var viewModel: FavoriteAuthorsViewModel
+    @Environment(FavoriteAuthorsViewModel.self) private var viewModel
 
     var body: some View {
         List(viewModel.likedAuthors, id: \.userName) { author in
@@ -22,5 +22,5 @@ struct FavoriteAuthorsView: View {
 }
 
 #Preview {
-    FavoriteAuthorsView(viewModel: FavoriteAuthorsViewModel(authorLikesLoader: AuthorLikesInMemoryStore()))
+    FavoriteAuthorsView()
 }

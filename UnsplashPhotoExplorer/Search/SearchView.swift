@@ -11,9 +11,10 @@ import SwiftUI
 struct SearchView: View {
 
     @Binding var selectedPhotoID: String?
-    @State var viewModel: SearchViewModel
+    @Environment(SearchViewModel.self) private var viewModel
 
     var body: some View {
+        @Bindable var viewModel = viewModel
         NavigationStack {
             Group {
                 switch viewModel.state {
@@ -88,12 +89,6 @@ struct SearchView: View {
 }
 
 #Preview {
-    let urlFunction: (String, Int) -> URL = { _, _ in
-        URL(string: "https://api.unsplash.com/search/photos?query=hello")!
-    }
-    SearchView(
-        selectedPhotoID: .constant(nil),
-        viewModel: SearchViewModel(loader: RemoteSearchLoader(url: urlFunction, client: URLSessionHTTPClient()))
-    )
+    SearchView(selectedPhotoID: .constant(nil))
 }
 

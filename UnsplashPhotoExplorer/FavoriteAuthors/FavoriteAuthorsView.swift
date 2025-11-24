@@ -12,8 +12,11 @@ struct FavoriteAuthorsView: View {
     @Environment(FavoriteAuthorsViewModel.self) private var viewModel
 
     var body: some View {
-        List(viewModel.likedAuthors, id: \.userName) { author in
-            Text(author.name)
+        NavigationStack {
+            List(viewModel.likedAuthors, id: \.userName) { author in
+                Text(author.name)
+            }
+            .navigationTitle("Liked Authors")
         }
         .onAppear {
             viewModel.loadLikedAuthors()

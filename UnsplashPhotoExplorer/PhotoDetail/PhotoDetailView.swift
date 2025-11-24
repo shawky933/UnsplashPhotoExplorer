@@ -12,25 +12,29 @@ struct PhotoDetailView: View {
     let viewModel: PhotoDetailViewModel
 
     var body: some View {
-        if let photoDetail = viewModel.photoDetail {
-            VStack(alignment: .leading) {
-                photo(url: photoDetail.url)
-
-                Spacer()
-
+        Group {
+            if let photoDetail = viewModel.photoDetail {
                 VStack(alignment: .leading) {
-                    Text(photoDetail.description ?? "No Description")
-                    Text(photoDetail.authorName)
-                        .foregroundStyle(.gray)
+                    photo(url: photoDetail.url)
+
+                    Spacer()
+
+                    VStack(alignment: .leading) {
+                        Text(photoDetail.description ?? "No Description")
+                        Text(photoDetail.authorName)
+                            .foregroundStyle(.gray)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-
+            } else {
+                ProgressView()
             }
-        } else {
-            ProgressView()
         }
-
+        .task {
+            await viewModel.loadPhotoDetails()
+        }
     }
 
     // MARK: - Helpers
@@ -53,5 +57,5 @@ struct PhotoDetailView: View {
 }
 
 #Preview {
-    PhotoDetailView(viewModel: PhotoDetailViewModel(photoID: "xg8z_KhSorQ"))
+    PhotoDetailView(viewModel: PhotoDetailViewModel(photoID: "xg8z_KhSorQ", loader: RemotePhotoDetailLoader()))
 }

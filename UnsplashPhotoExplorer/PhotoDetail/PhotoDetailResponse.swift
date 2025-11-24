@@ -18,6 +18,7 @@ struct PhotoDetailResponse: Decodable {
     }
 
     struct PhotoDetailUser: Decodable {
+        let id: String
         let name: String
     }
 }

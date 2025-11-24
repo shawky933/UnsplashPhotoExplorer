@@ -10,6 +10,7 @@ import Foundation
 @Observable
 final class PhotoDetailViewModel {
     private let loader: PhotoDetailLoader
+    private var authorID: String = ""
 
     var state: State = .initial
     var url: URL?
@@ -33,6 +34,7 @@ final class PhotoDetailViewModel {
             url = photoDetails.url
             description = photoDetails.description
             authorName = photoDetails.authorName
+            authorID = photoDetails.authorID
             state = .loaded
         } catch {
             state = .error(error.localizedDescription)

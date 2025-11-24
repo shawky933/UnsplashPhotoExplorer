@@ -15,16 +15,28 @@ struct UnsplashPhotoExplorerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            SearchWithDetailsView(
-                searchViewModel: SearchViewModel(
-                    loader: RemoteSearchLoader(url: URLBuilder.search(_:_:), client: client)
-                ),
-                photoDetailViewModel: PhotoDetailViewModel(
-                    loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client),
-                    authorLikesLoader: authorLikesStore,
-                    authorLikesSaver: authorLikesStore
-                )
-            )
+            TabView {
+                Tab("Search", systemImage: "magnifyingglass") {
+                    SearchWithDetailsView(
+                        searchViewModel: SearchViewModel(
+                            loader: RemoteSearchLoader(url: URLBuilder.search(_:_:), client: client)
+                        ),
+                        photoDetailViewModel: PhotoDetailViewModel(
+                            loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client),
+                            authorLikesLoader: authorLikesStore,
+                            authorLikesSaver: authorLikesStore
+                        )
+                    )
+                }
+
+                Tab("Liked Authors", systemImage: "heart.fill") {
+                    FavoriteAuthorsView(
+                        viewModel: FavoriteAuthorsViewModel(
+                            authorLikesLoader: authorLikesStore
+                        )
+                    )
+                }
+            }
         }
     }
 }

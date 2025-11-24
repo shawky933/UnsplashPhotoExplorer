@@ -15,6 +15,9 @@ struct FavoriteAuthorsView: View {
         List(viewModel.likedAuthors, id: \.userName) { author in
             Text(author.name)
         }
+        .onAppear {
+            viewModel.loadLikedAuthors()
+        }
     }
 }
 

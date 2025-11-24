@@ -44,25 +44,34 @@ struct SearchView: View {
     // MARK: - Helpers
 
     private var list: some View {
-        List(viewModel.searchResults, id: \.id, selection: $selectedPhotoID) { photo in
-            HStack {
-                AsyncImage(url: photo.url) { image in
-                    image
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 100, height: 100)
-                        .clipped()
-                } placeholder: {
-                    ProgressView()
-                        .frame(width: 100, height: 100)
-                }
+        List(selection: $selectedPhotoID) {
+            ForEach(viewModel.searchResults, id: \.id) { photo in
+                HStack {
+                    AsyncImage(url: photo.url) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 100, height: 100)
+                            .clipped()
+                    } placeholder: {
+                        ProgressView()
+                            .frame(width: 100, height: 100)
+                    }
 
-                VStack(alignment: .leading) {
-                    Text(photo.description ?? "No description")
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                    Text(photo.authorName)
-                        .foregroundStyle(.gray)
+                    VStack(alignment: .leading) {
+                        Text(photo.description ?? "No description")
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                        Text(photo.authorName)
+                            .foregroundStyle(.gray)
+                    }
+                }
+                .onAppear {
+                    if photo.id == viewModel.searchResults.last?.id {
+                        Task {
+                            await viewModel.loadMore()
+                        }
+                    }
                 }
             }
         }

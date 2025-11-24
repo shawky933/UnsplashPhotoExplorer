@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F74EF2F62ED482CE00D046A1 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = F74EF2F52ED482CE00D046A1 /* Kingfisher */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		F7F8F1492ED2EEBF0027ACF2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -39,6 +43,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F74EF2F62ED482CE00D046A1 /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,11 +57,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		F74EF2F42ED482CE00D046A1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		F7F8F1322ED2EEBD0027ACF2 = {
 			isa = PBXGroup;
 			children = (
 				F7F8F13D2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */,
 				F7F8F14B2ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests */,
+				F74EF2F42ED482CE00D046A1 /* Frameworks */,
 				F7F8F13C2ED2EEBD0027ACF2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -90,6 +103,7 @@
 			);
 			name = UnsplashPhotoExplorer;
 			packageProductDependencies = (
+				F74EF2F52ED482CE00D046A1 /* Kingfisher */,
 			);
 			productName = UnsplashPhotoExplorer;
 			productReference = F7F8F13B2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer.app */;
@@ -494,6 +508,14 @@
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F74EF2F52ED482CE00D046A1 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F7609C522ED48002000F7C3D /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F7F8F1332ED2EEBD0027ACF2 /* Project object */;
 }

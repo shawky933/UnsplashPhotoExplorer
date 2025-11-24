@@ -29,18 +29,3 @@ final class RemotePhotoDetailLoader: PhotoDetailLoader {
         )
     }
 }
-
-struct PhotoDetailResponse: Decodable {
-    let id: String
-    let description: String?
-    let urls: PhotoDetailURLs
-    let user: PhotoDetailUser
-
-    struct PhotoDetailURLs: Decodable {
-        let raw: URL
-    }
-
-    struct PhotoDetailUser: Decodable {
-        let name: String
-    }
-}

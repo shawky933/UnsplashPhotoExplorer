@@ -71,9 +71,94 @@ struct SearchViewModelTests {
         #expect(sut.searchResults == expectedResults)
     }
 
+    @MainActor @Test func loadMore_incrementsPageAndCallsLoaderWithCorrectPage() async {
+        let loader = SearchLoaderSpy()
+        loader.resultsToLoad = [
+            SearchPhoto(id: "1", url: URL(string: "https://example.com/1")!, description: "Photo 1", authorName: "Author 1")
+        ]
+        let sut = SearchViewModel(loader: loader)
+        sut.query = "Nature"
+
+        await sut.searchPhotos()
+        await sut.loadMore()
+
+        #expect(loader.receivedPages == [1, 2])
+    }
+
+    @MainActor @Test func loadMore_appendsResultsToExistingSearchResults() async {
+        let loader = SearchLoaderSpy()
+        let firstPageResults = [
+            SearchPhoto(id: "1", url: URL(string: "https://example.com/1")!, description: "Photo 1", authorName: "Author 1")
+        ]
+        let secondPageResults = [
+            SearchPhoto(id: "2", url: URL(string: "https://example.com/2")!, description: "Photo 2", authorName: "Author 2")
+        ]
+        loader.resultsToLoad = firstPageResults
+        let sut = SearchViewModel(loader: loader)
+        sut.query = "Nature"
+
+        await sut.searchPhotos()
+        loader.resultsToLoad = secondPageResults
+        await sut.loadMore()
+
+        #expect(sut.searchResults == firstPageResults + secondPageResults)
+    }
+
+    @MainActor @Test func loadMore_setsLoadMoreStateToDoneWhenResultsLessThan10() async {
+        let loader = SearchLoaderSpy()
+        loader.resultsToLoad = [
+            SearchPhoto(id: "1", url: URL(string: "https://example.com/1")!, description: "Photo 1", authorName: "Author 1")
+        ]
+        let sut = SearchViewModel(loader: loader)
+        sut.query = "Nature"
+
+        await sut.searchPhotos()
+        loader.resultsToLoad = Array(1...5).map {
+            SearchPhoto(id: "\($0)", url: URL(string: "https://example.com/\($0)")!, description: "Photo \($0)", authorName: "Author")
+        }
+        await sut.loadMore()
+
+        let isDone = if case .done = sut.loadMoreState { true } else { false }
+        #expect(isDone, "Expected loadMoreState to be done")
+    }
+
+    @MainActor @Test func loadMore_keepsLoadMoreStateAsLoadingWhenResults10OrMore() async {
+        let loader = SearchLoaderSpy()
+        loader.resultsToLoad = [
+            SearchPhoto(id: "1", url: URL(string: "https://example.com/1")!, description: "Photo 1", authorName: "Author 1")
+        ]
+        let sut = SearchViewModel(loader: loader)
+        sut.query = "Nature"
+
+        await sut.searchPhotos()
+        loader.resultsToLoad = Array(1...10).map {
+            SearchPhoto(id: "\($0)", url: URL(string: "https://example.com/\($0)")!, description: "Photo \($0)", authorName: "Author")
+        }
+        await sut.loadMore()
+
+        let isLoading = if case .loading = sut.loadMoreState { true } else { false }
+        #expect(isLoading, "Expected loadMoreState to be loading")
+    }
+
+    @MainActor @Test func loadMore_usesCurrentQueryNotQueryProperty() async {
+        let loader = SearchLoaderSpy()
+        loader.resultsToLoad = [
+            SearchPhoto(id: "1", url: URL(string: "https://example.com/1")!, description: "Photo 1", authorName: "Author 1")
+        ]
+        let sut = SearchViewModel(loader: loader)
+        sut.query = "Nature"
+
+        await sut.searchPhotos()
+        sut.query = "Different Query"
+        await sut.loadMore()
+
+        #expect(loader.receivedQueries == ["Nature", "Nature"])
+    }
+
     // MARK: - Helpers
     private class SearchLoaderSpy: SearchLoader {
         var receivedQueries: [String] = []
+        var receivedPages: [Int] = []
         var errorToThrow: Error?
         var resultsToLoad: [UnsplashPhotoExplorer.SearchPhoto] = []
 
@@ -82,6 +167,7 @@ struct SearchViewModelTests {
                 throw error
             }
             receivedQueries.append(query)
+            receivedPages.append(page)
             return resultsToLoad
         }
     }

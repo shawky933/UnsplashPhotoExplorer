@@ -17,17 +17,8 @@ struct PhotoDetailView: View {
             if let photoDetail = viewModel.photoDetail {
                 VStack(alignment: .leading) {
                     photo(url: photoDetail.url)
-
                     Spacer()
-
-                    VStack(alignment: .leading) {
-                        Text(photoDetail.description ?? "No Description")
-                        Text(photoDetail.authorName)
-                            .foregroundStyle(.gray)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
-
+                    details(description: photoDetail.description, authorName: photoDetail.authorName)
                 }
             } else {
                 ProgressView()
@@ -56,6 +47,16 @@ struct PhotoDetailView: View {
                     ProgressView()
                 }
         }
+    }
+
+    private func details(description: String?, authorName: String) -> some View {
+        VStack(alignment: .leading) {
+            Text(description ?? "No Description")
+            Text(authorName)
+                .foregroundStyle(.gray)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
     }
 }
 

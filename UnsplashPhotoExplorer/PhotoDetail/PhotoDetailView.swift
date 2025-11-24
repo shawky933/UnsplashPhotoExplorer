@@ -5,6 +5,7 @@
 //  Created by Shawky Elhanak on 24.11.25.
 //
 
+import Kingfisher
 import SwiftUI
 
 struct PhotoDetailView: View {
@@ -36,19 +37,18 @@ struct PhotoDetailView: View {
 
     // MARK: - Helpers
     private func photo(url: URL) -> some View {
-        AsyncImage(url: url) { image in
-            GeometryReader { proxy in
-                image
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .modifier(ImageModifier(contentSize: .init(width: proxy.size.width, height: proxy.size.height)))
-            }
-        } placeholder: {
-            Rectangle()
-                .fill(.gray.opacity(0.3))
-                .overlay {
-                    ProgressView()
+        GeometryReader { proxy in
+            KFImage(url)
+                .placeholder {
+                    Rectangle()
+                        .fill(.gray.opacity(0.3))
+                        .overlay {
+                            ProgressView()
+                        }
                 }
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .modifier(ImageModifier(contentSize: .init(width: proxy.size.width, height: proxy.size.height)))
         }
     }
 

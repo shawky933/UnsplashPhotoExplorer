@@ -23,8 +23,5 @@ struct UnsplashTabView: View {
                 }
             }
         }
-        .onAppear {
-            viewModel.loadData()
-        }
     }
 }

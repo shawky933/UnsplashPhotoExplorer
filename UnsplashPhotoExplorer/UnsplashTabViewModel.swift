@@ -11,13 +11,11 @@ import Foundation
 final class UnsplashTabViewModel {
     private let authorLikesLoader: AuthorLikesLoader
 
-    var isFavoriteAuthorsTabVisible = false
+    var isFavoriteAuthorsTabVisible: Bool {
+        !authorLikesLoader.getLikedAuthors().isEmpty
+    }
 
     init(authorLikesLoader: AuthorLikesLoader) {
         self.authorLikesLoader = authorLikesLoader
-    }
-
-    func loadData() {
-        isFavoriteAuthorsTabVisible = !authorLikesLoader.getLikedAuthors().isEmpty
     }
 }

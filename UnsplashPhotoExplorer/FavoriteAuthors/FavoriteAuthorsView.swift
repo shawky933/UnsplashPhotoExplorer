@@ -8,15 +8,16 @@
 import SwiftUI
 
 struct FavoriteAuthorsView: View {
-    @State private var favoriteAuthors: [Author] = []
+
+    @State var viewModel: FavoriteAuthorsViewModel
 
     var body: some View {
-        List(favoriteAuthors, id: \.userName) { author in
-            
+        List(viewModel.likedAuthors, id: \.userName) { author in
+            Text(author.name)
         }
     }
 }
 
 #Preview {
-    FavoriteAuthorsView()
+    FavoriteAuthorsView(viewModel: FavoriteAuthorsViewModel(authorLikesLoader: AuthorLikesInMemoryStore()))
 }

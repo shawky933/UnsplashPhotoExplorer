@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct PhotoDetailView: View {
+
+    let viewModel: PhotoDetailViewModel
+
     var body: some View {
         VStack(alignment: .leading) {
             photo
@@ -15,8 +18,8 @@ struct PhotoDetailView: View {
             Spacer()
 
             VStack(alignment: .leading) {
-                Text("Sunrise Over Mountains")
-                Text("Photo by John Doe")
+                Text(viewModel.description)
+                Text(viewModel.authorName)
                     .foregroundStyle(.gray)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -27,7 +30,7 @@ struct PhotoDetailView: View {
 
     // MARK: - Helpers
     private var photo: some View {
-        AsyncImage(url: URL(string: "https://images.unsplash.com/photo-1514241516423-6c0a5e031aa2?ixid=M3w4MzMzNDl8MHwxfHNlYXJjaHwxfHxzdW5yaXNlfGVufDB8fHx8MTc2MzkyMjk0MXww&ixlib=rb-4.1.0")) { image in
+        AsyncImage(url: viewModel.url) { image in
             GeometryReader { proxy in
                 image
                     .resizable()
@@ -45,5 +48,5 @@ struct PhotoDetailView: View {
 }
 
 #Preview {
-    PhotoDetailView()
+    PhotoDetailView(viewModel: PhotoDetailViewModel(photoID: "hNv5s6NEYig"))
 }

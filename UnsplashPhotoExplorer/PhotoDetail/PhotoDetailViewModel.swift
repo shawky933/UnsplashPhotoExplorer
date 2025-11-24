@@ -7,9 +7,12 @@
 
 import Foundation
 
+@MainActor
 @Observable
 final class PhotoDetailViewModel {
     private let loader: PhotoDetailLoader
+    private let authorLikesLoader: AuthorLikesLoader
+    private let authorLikesSaver: AuthorLikesSaver
     private var authorID: String = ""
 
     var state: State = .initial
@@ -18,8 +21,10 @@ final class PhotoDetailViewModel {
     var authorName: String = ""
     var isFavorite = false
 
-    init(loader: PhotoDetailLoader) {
+    init(loader: PhotoDetailLoader, authorLikesLoader: AuthorLikesLoader, authorLikesSaver: AuthorLikesSaver) {
         self.loader = loader
+        self.authorLikesLoader = authorLikesLoader
+        self.authorLikesSaver = authorLikesSaver
     }
 
     func loadPhotoDetails(id: String?) async {
@@ -35,10 +40,16 @@ final class PhotoDetailViewModel {
             description = photoDetails.description
             authorName = photoDetails.authorName
             authorID = photoDetails.authorID
+            isFavorite = authorLikesLoader.isAuthorLiked(authorID: authorID)
             state = .loaded
         } catch {
             state = .error(error.localizedDescription)
         }
+    }
+
+    func toggleFavorite() {
+        isFavorite.toggle()
+        authorLikesSaver.setAuthorLiked(isFavorite, authorID: authorID)
     }
 
     enum State {

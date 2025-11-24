@@ -27,7 +27,7 @@ struct PhotoDetailView: View {
                     details(
                         description: viewModel.description,
                         authorName: viewModel.authorName,
-                        isFavorite: $viewModel.isFavorite
+                        isFavorite: viewModel.isFavorite
                     )
                 }
             case .error(let message):
@@ -59,12 +59,12 @@ struct PhotoDetailView: View {
         }
     }
 
-    private func details(description: String?, authorName: String, isFavorite: Binding<Bool>) -> some View {
+    private func details(description: String?, authorName: String, isFavorite: Bool) -> some View {
         VStack(alignment: .leading) {
             Text(description ?? "No Description")
-            Button(authorName, systemImage: isFavorite.wrappedValue ? "heart.fill" : "heart") {
-                isFavorite.wrappedValue.toggle()
-            }.tint(isFavorite.wrappedValue ? .pink : .gray)
+            Button(authorName, systemImage: isFavorite ? "heart.fill" : "heart") {
+                viewModel.toggleFavorite()
+            }.tint(isFavorite ? .pink : .gray)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -73,6 +73,7 @@ struct PhotoDetailView: View {
 
 // MARK: - Preview
 #Preview {
+    let authorLikesStore = AuthorLikesInMemoryStore()
     PhotoDetailView(
         photoID: .constant("xg8z_KhSorQ"),
         viewModel: PhotoDetailViewModel(
@@ -81,7 +82,9 @@ struct PhotoDetailView: View {
                     URL(string: "https://api.unsplash.com/photos/\(id)")!
                 },
                 client: URLSessionHTTPClient()
-            )
+            ),
+            authorLikesLoader: authorLikesStore,
+            authorLikesSaver: authorLikesStore
         )
     )
 }

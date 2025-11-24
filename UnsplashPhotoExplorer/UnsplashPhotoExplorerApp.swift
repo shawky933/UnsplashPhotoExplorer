@@ -10,7 +10,8 @@ import SwiftUI
 @main
 struct UnsplashPhotoExplorerApp: App {
 
-    private var client: HTTPClient = URLSessionHTTPClient()
+    private let client: HTTPClient = URLSessionHTTPClient()
+    private let authorLikesStore = AuthorLikesInMemoryStore()
 
     var body: some Scene {
         WindowGroup {
@@ -19,7 +20,9 @@ struct UnsplashPhotoExplorerApp: App {
                     loader: RemoteSearchLoader(url: URLBuilder.search(_:_:), client: client)
                 ),
                 photoDetailViewModel: PhotoDetailViewModel(
-                    loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client)
+                    loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client),
+                    authorLikesLoader: authorLikesStore,
+                    authorLikesSaver: authorLikesStore
                 )
             )
         }

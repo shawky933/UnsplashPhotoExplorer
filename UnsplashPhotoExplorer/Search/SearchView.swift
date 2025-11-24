@@ -70,9 +70,8 @@ struct SearchView: View {
 }
 
 #Preview {
-    let urlFunction = { query in
-        URL(string: "https://api.unsplash.com/search/photos")!
-            .appending(queryItems: [.init(name: "query", value: query)])
+    let urlFunction: (String, Int) -> URL = { _, _ in
+        URL(string: "https://api.unsplash.com/search/photos?query=hello")!
     }
     SearchView(
         selectedPhotoID: .constant(nil),

@@ -16,7 +16,7 @@ struct UnsplashPhotoExplorerApp: App {
         WindowGroup {
             SearchWithDetailsView(
                 searchViewModel: SearchViewModel(
-                    loader: RemoteSearchLoader(url: URLBuilder.search(_:), client: client)
+                    loader: RemoteSearchLoader(url: URLBuilder.search(_:_:), client: client)
                 ),
                 photoDetailViewModel: PhotoDetailViewModel(
                     loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client)

@@ -23,7 +23,7 @@ class SearchViewModel {
     func searchPhotos() async {
         do {
             state = .loading
-            searchResults = try await loader.loadResults(for: query)
+            searchResults = try await loader.loadResults(for: query, page: 1)
             guard !searchResults.isEmpty else {
                 state = .empty
                 return

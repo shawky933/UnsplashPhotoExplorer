@@ -13,7 +13,7 @@ struct SearchLoaderTests {
 
     @Test func init_doesNotCallClient() {
         let client = HTTPClientSpy()
-        _ = RemoteSearchLoader(url: { _ in URL(string: "https://a-url.com")! }, client: client)
+        _ = RemoteSearchLoader(url: { _, _ in URL(string: "https://a-url.com")! }, client: client)
 
         #expect(client.receivedCalls.isEmpty)
     }
@@ -22,21 +22,21 @@ struct SearchLoaderTests {
         let query = "nature"
         let expectedURL = URL(string: "https://a-url.com/search/photos?pp=nature")!
         let client = HTTPClientSpy()
-        let loader = await RemoteSearchLoader(url: { query in
+        let loader = await RemoteSearchLoader(url: { query, _ in
             URL(string: "https://a-url.com/search/photos")!
                 .appending(queryItems: [.init(name: "pp", value: query)])
         }, client: client)
 
-        _ = try await loader.loadResults(for: query)
+        _ = try await loader.loadResults(for: query, page: 1)
 
         #expect(client.receivedCalls == [expectedURL])
     }
 
     @Test func loadResults_deliversEmptyOnEmptyResponse() async throws {
         let client = HTTPClientSpy()
-        let loader = await RemoteSearchLoader(url: { _ in URL(string: "https://a-url.com")! }, client: client)
+        let loader = await RemoteSearchLoader(url: { _, _ in URL(string: "https://a-url.com")! }, client: client)
 
-        let results = try await loader.loadResults(for: "any query")
+        let results = try await loader.loadResults(for: "any query", page: 1)
 
         #expect(results.isEmpty)
     }
@@ -44,10 +44,10 @@ struct SearchLoaderTests {
     @Test func loadResults_throwsErrorOnClientError() async {
         let client = HTTPClientSpy()
         client.errorToThrow = NSError(domain: "Test", code: 0)
-        let loader = await RemoteSearchLoader(url: { _ in URL(string: "https://a-url.com")! }, client: client)
+        let loader = await RemoteSearchLoader(url: { _,_  in URL(string: "https://a-url.com")! }, client: client)
 
         await #expect(throws: NSError(domain: "Test", code: 0)) {
-            _ = try await loader.loadResults(for: "any query")
+            _ = try await loader.loadResults(for: "any query", page: 1)
         }
     }
 
@@ -56,9 +56,9 @@ struct SearchLoaderTests {
         let item1 = makeItem(id: "123", url: "https://image-url.com", description: "Sunrise", authorName: "Shawky")
         let item2 = makeItem(id: "456", url: "https://another-url.com", description: nil, authorName: "Elhanak")
         client.itemsToReturn = [item1.json, item2.json]
-        let loader = await RemoteSearchLoader(url: { _ in URL(string: "https://a-url.com")! }, client: client)
+        let loader = await RemoteSearchLoader(url: { _,_  in URL(string: "https://a-url.com")! }, client: client)
 
-        let results = try await loader.loadResults(for: "any query")
+        let results = try await loader.loadResults(for: "any query", page: 1)
 
         #expect(results == [item1.model, item2.model])
     }

@@ -77,7 +77,7 @@ struct SearchViewModelTests {
         var errorToThrow: Error?
         var resultsToLoad: [UnsplashPhotoExplorer.SearchPhoto] = []
 
-        func loadResults(for query: String) async throws -> [UnsplashPhotoExplorer.SearchPhoto] {
+        func loadResults(for query: String, page: Int) async throws -> [UnsplashPhotoExplorer.SearchPhoto] {
             if let error = errorToThrow {
                 throw error
             }

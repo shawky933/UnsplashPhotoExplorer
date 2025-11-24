@@ -9,9 +9,19 @@ import SwiftUI
 
 @main
 struct UnsplashPhotoExplorerApp: App {
+
+    private var client: HTTPClient = URLSessionHTTPClient()
+
     var body: some Scene {
         WindowGroup {
-            SearchWithDetailsView()
+            SearchWithDetailsView(
+                searchViewModel: SearchViewModel(
+                    loader: RemoteSearchLoader(url: URLBuilder.search(_:), client: client)
+                ),
+                photoDetailViewModel: PhotoDetailViewModel(
+                    loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client)
+                )
+            )
         }
     }
 }

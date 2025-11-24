@@ -9,30 +9,15 @@ import SwiftUI
 
 struct SearchWithDetailsView: View {
 
+    let searchViewModel: SearchViewModel
+    let photoDetailViewModel: PhotoDetailViewModel
     @State private var selectedPhotoID: String?
 
     var body: some View {
         NavigationSplitView {
-            let urlFunction = { query in
-                URL(string: "https://api.unsplash.com/search/photos")!
-                    .appending(queryItems: [.init(name: "query", value: query)])
-            }
-            SearchView(
-                selectedPhotoID: $selectedPhotoID,
-                viewModel: SearchViewModel(
-                    loader: RemoteSearchLoader(url: urlFunction, client: URLSessionHTTPClient())
-                )
-            )
+            SearchView(selectedPhotoID: $selectedPhotoID, viewModel: searchViewModel)
         } detail: {
-            let urlFunction: (String) -> URL = { id in
-                URL(string: "https://api.unsplash.com/photos/\(id)")!
-            }
-            PhotoDetailView(
-                photoID: $selectedPhotoID,
-                viewModel: PhotoDetailViewModel(
-                    loader: RemotePhotoDetailLoader(url: urlFunction, client: URLSessionHTTPClient())
-                )
-            )
+            PhotoDetailView(photoID: $selectedPhotoID, viewModel: photoDetailViewModel)
         }
     }
 }

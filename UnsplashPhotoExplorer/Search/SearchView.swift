@@ -15,19 +15,20 @@ struct SearchView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if case .initial = viewModel.state {
+                switch viewModel.state {
+                case .initial:
                     Text("Start searching photos")
                         .foregroundStyle(.gray)
-                } else if case .loading = viewModel.state {
+                case .loading:
                     ProgressView("Searching...")
-                } else if case let .error(message) = viewModel.state {
-                    Text("Error: \(message)")
-                        .foregroundStyle(.red)
-                } else if viewModel.searchResults.isEmpty {
+                case .results:
+                    list
+                case .empty:
                     Text("No results found")
                         .foregroundStyle(.gray)
-                } else {
-                    list
+                case .error(let message):
+                    Text("Error: \(message)")
+                        .foregroundStyle(.red)
                 }
             }
             .navigationTitle("Search Photos")

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F74ECE342ED4F22900B55278 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = F74ECE332ED4F22900B55278 /* README.md */; };
 		F74EF2F62ED482CE00D046A1 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = F74EF2F52ED482CE00D046A1 /* Kingfisher */; };
 /* End PBXBuildFile section */
 
@@ -21,6 +22,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F74ECE332ED4F22900B55278 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F7F8F13B2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UnsplashPhotoExplorer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7F8F1482ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnsplashPhotoExplorerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -67,6 +69,7 @@
 		F7F8F1322ED2EEBD0027ACF2 = {
 			isa = PBXGroup;
 			children = (
+				F74ECE332ED4F22900B55278 /* README.md */,
 				F7F8F13D2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */,
 				F7F8F14B2ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests */,
 				F74EF2F42ED482CE00D046A1 /* Frameworks */,
@@ -179,6 +182,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F74ECE342ED4F22900B55278 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

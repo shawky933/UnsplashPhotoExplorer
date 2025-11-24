@@ -60,7 +60,9 @@ struct PhotoDetailView: View {
     PhotoDetailView(
         viewModel: PhotoDetailViewModel(
             photoID: "xg8z_KhSorQ",
-            loader: RemotePhotoDetailLoader(client: URLSessionHTTPClient())
+            loader: RemotePhotoDetailLoader(url: { id in
+                URL(string: "https://api.unsplash.com/photos/\(id)")!
+            }, client: URLSessionHTTPClient())
         )
     )
 }

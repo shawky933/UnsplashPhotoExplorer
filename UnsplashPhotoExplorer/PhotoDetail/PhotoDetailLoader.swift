@@ -13,19 +13,16 @@ protocol PhotoDetailLoader {
 
 final class RemotePhotoDetailLoader: PhotoDetailLoader {
 
+    private let url: (String) -> URL
     private let client: HTTPClient
 
-    init(client: HTTPClient) {
+    init(url: @escaping (String) -> URL, client: HTTPClient) {
+        self.url = url
         self.client = client
     }
 
     func loadPhotoDetails(id: String) async throws -> PhotoDetail {
-        let (data, response) = try await client.get(from: URL(string: "https://api.unsplash.com/photos/\(id)")!)
-        let responseObject = try JSONDecoder().decode(PhotoDetailResponse.self, from: data)
-        return PhotoDetail(
-            url: responseObject.urls.raw,
-            description: responseObject.description,
-            authorName: responseObject.user.name
-        )
+        let (data, response) = try await client.get(from: url(id))
+        return try PhotoDetailMapper.map(data: data, from: response)
     }
 }

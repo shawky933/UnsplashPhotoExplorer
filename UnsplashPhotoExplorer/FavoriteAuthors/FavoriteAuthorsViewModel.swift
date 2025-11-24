@@ -20,5 +20,4 @@ final class FavoriteAuthorsViewModel {
     func loadLikedAuthors() {
         likedAuthors = authorLikesLoader.getLikedAuthors()
     }
-
 }

@@ -20,8 +20,8 @@ struct FavoriteAuthorsView: View {
             }
             .navigationTitle("Liked Authors")
         } detail: {
-            if #available(iOS 26.0, *), let selectedAuthor {
-                WebView(url: URL(string: "https://unsplash.com/@\(selectedAuthor)")!)
+            if let selectedAuthor {
+                WKWebViewWrapper(url: URL(string: "https://unsplash.com/@\(selectedAuthor)")!)
             }
         }
         .onAppear {

@@ -7,10 +7,6 @@
 
 import Foundation
 
-protocol PhotoDetailLoader {
-    func loadPhotoDetails(id: String) async throws -> PhotoDetail
-}
-
 struct PhotoDetail {
     let url: URL
     let description: String?

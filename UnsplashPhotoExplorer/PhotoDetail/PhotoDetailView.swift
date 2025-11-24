@@ -57,5 +57,10 @@ struct PhotoDetailView: View {
 }
 
 #Preview {
-    PhotoDetailView(viewModel: PhotoDetailViewModel(photoID: "xg8z_KhSorQ", loader: RemotePhotoDetailLoader()))
+    PhotoDetailView(
+        viewModel: PhotoDetailViewModel(
+            photoID: "xg8z_KhSorQ",
+            loader: RemotePhotoDetailLoader(client: URLSessionHTTPClient())
+        )
+    )
 }

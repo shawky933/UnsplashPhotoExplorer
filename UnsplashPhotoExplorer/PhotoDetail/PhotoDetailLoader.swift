@@ -7,8 +7,40 @@
 
 import Foundation
 
+protocol PhotoDetailLoader {
+    func loadPhotoDetails(id: String) async throws -> PhotoDetail
+}
+
 final class RemotePhotoDetailLoader: PhotoDetailLoader {
+
+    private let client: HTTPClient
+
+    init(client: HTTPClient) {
+        self.client = client
+    }
+
     func loadPhotoDetails(id: String) async throws -> PhotoDetail {
-        PhotoDetail(url: URL(string: "https://images.unsplash.com/photo-1514241516423-6c0a5e031aa2?ixid=M3w4MzMzNDl8MHwxfHNlYXJjaHwxfHxzdW5yaXNlfGVufDB8fHx8MTc2MzkyMjk0MXww&ixlib=rb-4.1.0")!, description: "Sunrise Over Mountains", authorName: "Shawky Elhanak")
+        let (data, response) = try await client.get(from: URL(string: "https://api.unsplash.com/photos/\(id)")!)
+        let responseObject = try JSONDecoder().decode(PhotoDetailResponse.self, from: data)
+        return PhotoDetail(
+            url: responseObject.urls.raw,
+            description: responseObject.description,
+            authorName: responseObject.user.name
+        )
+    }
+}
+
+struct PhotoDetailResponse: Decodable {
+    let id: String
+    let description: String?
+    let urls: PhotoDetailURLs
+    let user: PhotoDetailUser
+
+    struct PhotoDetailURLs: Decodable {
+        let raw: URL
+    }
+
+    struct PhotoDetailUser: Decodable {
+        let name: String
     }
 }

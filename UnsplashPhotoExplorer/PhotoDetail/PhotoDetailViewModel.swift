@@ -7,15 +7,33 @@
 
 import Foundation
 
+protocol PhotoDetailLoader {
+    func loadPhotoDetails(id: String) async throws -> PhotoDetail
+}
+
+struct PhotoDetail {
+    let url: URL
+    let description: String?
+    let authorName: String
+}
+
 @Observable
 final class PhotoDetailViewModel {
     private let photoID: String
+    private let loader: PhotoDetailLoader
 
-    var url: URL = URL(string: "https://images.unsplash.com/photo-1514241516423-6c0a5e031aa2?ixid=M3w4MzMzNDl8MHwxfHNlYXJjaHwxfHxzdW5yaXNlfGVufDB8fHx8MTc2MzkyMjk0MXww&ixlib=rb-4.1.0")!
-    var description: String = "Sunrise Over Mountains"
-    var authorName: String = "Photo by John Doe"
+    var photoDetail: PhotoDetail?
 
-    init(photoID: String) {
+    init(photoID: String, loader: PhotoDetailLoader) {
         self.photoID = photoID
+        self.loader = loader
+    }
+
+    func loadPhotoDetails() async {
+        do {
+            photoDetail = try await loader.loadPhotoDetails(id: photoID)
+        } catch {
+            print("ERROR! \(error.localizedDescription)")
+        }
     }
 }

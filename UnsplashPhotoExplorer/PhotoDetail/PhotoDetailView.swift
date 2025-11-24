@@ -12,25 +12,30 @@ struct PhotoDetailView: View {
     let viewModel: PhotoDetailViewModel
 
     var body: some View {
-        VStack(alignment: .leading) {
-            photo
-
-            Spacer()
-
+        if let photoDetail = viewModel.photoDetail {
             VStack(alignment: .leading) {
-                Text(viewModel.description)
-                Text(viewModel.authorName)
-                    .foregroundStyle(.gray)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+                photo(url: photoDetail.url)
 
+                Spacer()
+
+                VStack(alignment: .leading) {
+                    Text(photoDetail.description ?? "No Description")
+                    Text(photoDetail.authorName)
+                        .foregroundStyle(.gray)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+
+            }
+        } else {
+            ProgressView()
         }
+
     }
 
     // MARK: - Helpers
-    private var photo: some View {
-        AsyncImage(url: viewModel.url) { image in
+    private func photo(url: URL) -> some View {
+        AsyncImage(url: url) { image in
             GeometryReader { proxy in
                 image
                     .resizable()
@@ -48,5 +53,5 @@ struct PhotoDetailView: View {
 }
 
 #Preview {
-    PhotoDetailView(viewModel: PhotoDetailViewModel(photoID: "hNv5s6NEYig"))
+    PhotoDetailView(viewModel: PhotoDetailViewModel(photoID: "xg8z_KhSorQ"))
 }

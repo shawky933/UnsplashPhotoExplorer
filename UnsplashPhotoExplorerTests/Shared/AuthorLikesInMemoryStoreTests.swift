@@ -57,7 +57,7 @@ struct AuthorLikesInMemoryStoreTests {
         #expect(authors.contains(author2))
     }
 
-    @Test func setAuthorLiked_addsAuthorWhenLikedIsTrue() {
+    @MainActor @Test func setAuthorLiked_addsAuthorWhenLikedIsTrue() {
         let sut = makeSUT()
         let author = makeAuthor(userName: "user1", name: "Author 1")
 
@@ -78,7 +78,7 @@ struct AuthorLikesInMemoryStoreTests {
         #expect(sut.isAuthorLiked(userName: author.userName) == false)
     }
 
-    @Test func setAuthorLiked_doesNotAddDuplicateWhenAlreadyLiked() {
+    @MainActor @Test func setAuthorLiked_doesNotAddDuplicateWhenAlreadyLiked() {
         let sut = makeSUT()
         let author = makeAuthor(userName: "user1", name: "Author 1")
 

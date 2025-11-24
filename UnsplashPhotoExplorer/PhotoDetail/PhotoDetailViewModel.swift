@@ -18,6 +18,10 @@ final class PhotoDetailViewModel {
     private let loader: PhotoDetailLoader
 
     var state: State = .initial
+    var url: URL?
+    var description: String?
+    var authorName: String = ""
+    var isFavorite = false
 
     init(loader: PhotoDetailLoader) {
         self.loader = loader
@@ -31,7 +35,11 @@ final class PhotoDetailViewModel {
             }
 
             state = .loading
-            state = .loaded(try await loader.loadPhotoDetails(id: id))
+            let photoDetails = try await loader.loadPhotoDetails(id: id)
+            url = photoDetails.url
+            description = photoDetails.description
+            authorName = photoDetails.authorName
+            state = .loaded
         } catch {
             state = .error(error.localizedDescription)
         }
@@ -40,7 +48,7 @@ final class PhotoDetailViewModel {
     enum State {
         case initial
         case loading
-        case loaded(PhotoDetail)
+        case loaded
         case error(String)
     }
 }

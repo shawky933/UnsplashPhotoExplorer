@@ -15,17 +15,24 @@ struct PhotoDetailView: View {
 
     var body: some View {
         Group {
-            if case let .loaded(photoDetail) = viewModel.state {
+            switch viewModel.state {
+            case .initial:
+                EmptyView()
+            case .loading:
+                ProgressView()
+            case .loaded:
                 VStack(alignment: .leading) {
-                    photo(url: photoDetail.url)
+                    photo(url: viewModel.url)
                     Spacer()
-                    details(description: photoDetail.description, authorName: photoDetail.authorName)
+                    details(
+                        description: viewModel.description,
+                        authorName: viewModel.authorName,
+                        isFavorite: $viewModel.isFavorite
+                    )
                 }
-            } else if case let .error(message) = viewModel.state {
+            case .error(let message):
                 Text("Error: \(message)")
                     .foregroundStyle(.red)
-            } else if case .loading = viewModel.state {
-                ProgressView()
             }
         }
         .onChange(of: photoID) {
@@ -36,7 +43,7 @@ struct PhotoDetailView: View {
     }
 
     // MARK: - Helpers
-    private func photo(url: URL) -> some View {
+    private func photo(url: URL?) -> some View {
         GeometryReader { proxy in
             KFImage(url)
                 .placeholder {
@@ -52,11 +59,12 @@ struct PhotoDetailView: View {
         }
     }
 
-    private func details(description: String?, authorName: String) -> some View {
+    private func details(description: String?, authorName: String, isFavorite: Binding<Bool>) -> some View {
         VStack(alignment: .leading) {
             Text(description ?? "No Description")
-            Text(authorName)
-                .foregroundStyle(.gray)
+            Button(authorName, systemImage: isFavorite.wrappedValue ? "heart.fill" : "heart") {
+                isFavorite.wrappedValue.toggle()
+            }.tint(isFavorite.wrappedValue ? .pink : .gray)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()

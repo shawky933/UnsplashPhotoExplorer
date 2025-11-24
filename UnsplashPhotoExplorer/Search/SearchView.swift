@@ -66,13 +66,21 @@ struct SearchView: View {
                             .foregroundStyle(.gray)
                     }
                 }
-                .onAppear {
-                    if photo.id == viewModel.searchResults.last?.id {
-                        Task {
-                            await viewModel.loadMore()
-                        }
-                    }
+            }
+            HStack {
+                switch viewModel.loadMoreState {
+                case .loading:
+                    ProgressView()
+                        .frame(maxWidth: .infinity, alignment: .center)
+                case .error(let string):
+                    Text("Error: \(string)")
+                        .foregroundStyle(.red)
+                case .done:
+                    EmptyView()
                 }
+            }
+            .task {
+                await viewModel.loadMore()
             }
         }
     }

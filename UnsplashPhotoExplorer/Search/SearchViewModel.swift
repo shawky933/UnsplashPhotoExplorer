@@ -12,6 +12,7 @@ import Combine
 class SearchViewModel {
     var query: String = ""
     var state: State = .initial
+    var loadMoreState: LoadMoreState = .loading
     var searchResults: [SearchPhoto] = []
 
     private let loader: SearchLoader
@@ -42,10 +43,12 @@ class SearchViewModel {
     func loadMore() async {
         do {
             currentPage += 1
+            loadMoreState = .loading
             let moreResults = try await loader.loadResults(for: currentQuery, page: currentPage)
             searchResults.append(contentsOf: moreResults)
+            loadMoreState = moreResults.count < 10 ? .done : .loading
         } catch {
-            print("ERROR \(error.localizedDescription)")
+            loadMoreState = .error(error.localizedDescription)
         }
     }
 
@@ -54,6 +57,12 @@ class SearchViewModel {
         case loading
         case results
         case empty
+        case error(String)
+    }
+
+    enum LoadMoreState {
+        case loading
+        case done
         case error(String)
     }
 }

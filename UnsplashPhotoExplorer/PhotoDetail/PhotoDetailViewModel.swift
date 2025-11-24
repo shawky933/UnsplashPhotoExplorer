@@ -15,19 +15,22 @@ struct PhotoDetail {
 
 @Observable
 final class PhotoDetailViewModel {
-    private let photoID: String
     private let loader: PhotoDetailLoader
 
     var photoDetail: PhotoDetail?
 
-    init(photoID: String, loader: PhotoDetailLoader) {
-        self.photoID = photoID
+    init(loader: PhotoDetailLoader) {
         self.loader = loader
     }
 
-    func loadPhotoDetails() async {
+    func loadPhotoDetails(id: String?) async {
+        photoDetail = nil
         do {
-            photoDetail = try await loader.loadPhotoDetails(id: photoID)
+            guard let id else {
+                print("ERROR! NO ID PASSED!")
+                return
+            }
+            photoDetail = try await loader.loadPhotoDetails(id: id)
         } catch {
             print("ERROR! \(error.localizedDescription)")
         }

@@ -9,7 +9,8 @@ import SwiftUI
 
 struct PhotoDetailView: View {
 
-    let viewModel: PhotoDetailViewModel
+    @Binding var photoID: String?
+    @State var viewModel: PhotoDetailViewModel
 
     var body: some View {
         Group {
@@ -32,8 +33,10 @@ struct PhotoDetailView: View {
                 ProgressView()
             }
         }
-        .task {
-            await viewModel.loadPhotoDetails()
+        .onChange(of: photoID) {
+            Task {
+                await viewModel.loadPhotoDetails(id: photoID)
+            }
         }
     }
 
@@ -58,11 +61,14 @@ struct PhotoDetailView: View {
 
 #Preview {
     PhotoDetailView(
+        photoID: .constant("xg8z_KhSorQ"),
         viewModel: PhotoDetailViewModel(
-            photoID: "xg8z_KhSorQ",
-            loader: RemotePhotoDetailLoader(url: { id in
-                URL(string: "https://api.unsplash.com/photos/\(id)")!
-            }, client: URLSessionHTTPClient())
+            loader: RemotePhotoDetailLoader(
+                url: { id in
+                    URL(string: "https://api.unsplash.com/photos/\(id)")!
+                },
+                client: URLSessionHTTPClient()
+            )
         )
     )
 }

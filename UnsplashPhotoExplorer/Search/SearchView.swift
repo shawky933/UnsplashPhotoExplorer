@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SearchView: View {
 
+    @Binding var selectedPhotoID: String?
     @State var viewModel: SearchViewModel
 
     var body: some View {
@@ -42,7 +43,7 @@ struct SearchView: View {
     // MARK: - Helpers
 
     private var list: some View {
-        List(viewModel.searchResults, id: \.id) { photo in
+        List(viewModel.searchResults, id: \.id, selection: $selectedPhotoID) { photo in
             HStack {
                 AsyncImage(url: photo.url) { image in
                     image
@@ -72,5 +73,8 @@ struct SearchView: View {
         URL(string: "https://api.unsplash.com/search/photos")!
             .appending(queryItems: [.init(name: "query", value: query)])
     }
-    SearchView(viewModel: SearchViewModel(loader: RemoteSearchLoader(url: urlFunction, client: URLSessionHTTPClient())))
+    SearchView(
+        selectedPhotoID: .constant(nil),
+        viewModel: SearchViewModel(loader: RemoteSearchLoader(url: urlFunction, client: URLSessionHTTPClient()))
+    )
 }

@@ -49,7 +49,7 @@ final class PhotoDetailViewModel {
 
     func toggleFavorite() {
         isFavorite.toggle()
-        authorLikesSaver.setAuthorLiked(isFavorite, userName: userName)
+        authorLikesSaver.setAuthorLiked(isFavorite, author: Author(userName: userName, name: authorName))
     }
 
     enum State {

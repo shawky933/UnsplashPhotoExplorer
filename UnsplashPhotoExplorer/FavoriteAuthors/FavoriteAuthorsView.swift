@@ -7,16 +7,11 @@
 
 import SwiftUI
 
-struct Author {
-    let username: String
-    let name: String
-}
-
 struct FavoriteAuthorsView: View {
     @State private var favoriteAuthors: [Author] = []
 
     var body: some View {
-        List(favoriteAuthors, id: \.username) { author in
+        List(favoriteAuthors, id: \.userName) { author in
             
         }
     }

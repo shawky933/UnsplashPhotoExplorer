@@ -17,22 +17,30 @@ struct PhotoDetail {
 final class PhotoDetailViewModel {
     private let loader: PhotoDetailLoader
 
-    var photoDetail: PhotoDetail?
+    var state: State = .initial
 
     init(loader: PhotoDetailLoader) {
         self.loader = loader
     }
 
     func loadPhotoDetails(id: String?) async {
-        photoDetail = nil
         do {
             guard let id else {
-                print("ERROR! NO ID PASSED!")
+                state = .error("No ID passed")
                 return
             }
-            photoDetail = try await loader.loadPhotoDetails(id: id)
+
+            state = .loading
+            state = .loaded(try await loader.loadPhotoDetails(id: id))
         } catch {
-            print("ERROR! \(error.localizedDescription)")
+            state = .error(error.localizedDescription)
         }
+    }
+
+    enum State {
+        case initial
+        case loading
+        case loaded(PhotoDetail)
+        case error(String)
     }
 }

@@ -14,13 +14,16 @@ struct PhotoDetailView: View {
 
     var body: some View {
         Group {
-            if let photoDetail = viewModel.photoDetail {
+            if case let .loaded(photoDetail) = viewModel.state {
                 VStack(alignment: .leading) {
                     photo(url: photoDetail.url)
                     Spacer()
                     details(description: photoDetail.description, authorName: photoDetail.authorName)
                 }
-            } else {
+            } else if case let .error(message) = viewModel.state {
+                Text("Error: \(message)")
+                    .foregroundStyle(.red)
+            } else if case .loading = viewModel.state {
                 ProgressView()
             }
         }
@@ -60,6 +63,7 @@ struct PhotoDetailView: View {
     }
 }
 
+// MARK: - Preview
 #Preview {
     PhotoDetailView(
         photoID: .constant("xg8z_KhSorQ"),

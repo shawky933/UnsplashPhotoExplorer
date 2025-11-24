@@ -5,6 +5,7 @@
 //  Created by Shawky Elhanak on 23.11.25.
 //
 
+import Kingfisher
 import SwiftUI
 
 struct SearchView: View {
@@ -47,16 +48,16 @@ struct SearchView: View {
         List(selection: $selectedPhotoID) {
             ForEach(viewModel.searchResults, id: \.id) { photo in
                 HStack {
-                    AsyncImage(url: photo.url) { image in
-                        image
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 100, height: 100)
-                            .clipped()
-                    } placeholder: {
-                        ProgressView()
-                            .frame(width: 100, height: 100)
-                    }
+                    KFImage(photo.url)
+                        .placeholder {
+                            ProgressView()
+                                .frame(width: 100, height: 100)
+                        }
+                        .cancelOnDisappear(true)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 100, height: 100)
+                        .clipped()
 
                     VStack(alignment: .leading) {
                         Text(photo.description ?? "No description")
@@ -95,3 +96,4 @@ struct SearchView: View {
         viewModel: SearchViewModel(loader: RemoteSearchLoader(url: urlFunction, client: URLSessionHTTPClient()))
     )
 }
+

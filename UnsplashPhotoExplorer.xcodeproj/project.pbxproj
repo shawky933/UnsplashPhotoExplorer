@@ -146,6 +146,9 @@
 			);
 			mainGroup = F7F8F1322ED2EEBD0027ACF2;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F7609C522ED48002000F7C3D /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F7F8F13C2ED2EEBD0027ACF2 /* Products */;
 			projectDirPath = "";
@@ -480,6 +483,17 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F7609C522ED48002000F7C3D /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.6.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 	};
 	rootObject = F7F8F1332ED2EEBD0027ACF2 /* Project object */;
 }

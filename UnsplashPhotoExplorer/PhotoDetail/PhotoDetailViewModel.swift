@@ -13,7 +13,7 @@ final class PhotoDetailViewModel {
     private let loader: PhotoDetailLoader
     private let authorLikesLoader: AuthorLikesLoader
     private let authorLikesSaver: AuthorLikesSaver
-    private var authorID: String = ""
+    private var userName: String = ""
 
     var state: State = .initial
     var url: URL?
@@ -39,8 +39,8 @@ final class PhotoDetailViewModel {
             url = photoDetails.url
             description = photoDetails.description
             authorName = photoDetails.authorName
-            authorID = photoDetails.authorID
-            isFavorite = authorLikesLoader.isAuthorLiked(authorID: authorID)
+            userName = photoDetails.userName
+            isFavorite = authorLikesLoader.isAuthorLiked(userName: userName)
             state = .loaded
         } catch {
             state = .error(error.localizedDescription)
@@ -49,7 +49,7 @@ final class PhotoDetailViewModel {
 
     func toggleFavorite() {
         isFavorite.toggle()
-        authorLikesSaver.setAuthorLiked(isFavorite, authorID: authorID)
+        authorLikesSaver.setAuthorLiked(isFavorite, userName: userName)
     }
 
     enum State {

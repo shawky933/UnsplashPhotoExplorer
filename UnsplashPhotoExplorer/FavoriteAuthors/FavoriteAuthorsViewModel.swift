@@ -18,7 +18,8 @@ final class FavoriteAuthorsViewModel {
     }
 
     func loadLikedAuthors() {
-        let authorIDs = authorLikesLoader.isAuthorLiked(authorID: <#T##String#>)
+        let userNames = authorLikesLoader.getLikedAuthors()
+        // Fetch authors' info
     }
 
 }

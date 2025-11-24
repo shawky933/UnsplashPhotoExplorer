@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct Author {
-    let id: String
+    let username: String
     let name: String
 }
 
@@ -16,7 +16,7 @@ struct FavoriteAuthorsView: View {
     @State private var favoriteAuthors: [Author] = []
 
     var body: some View {
-        List(favoriteAuthors, id: \.id) { author in
+        List(favoriteAuthors, id: \.username) { author in
             
         }
     }

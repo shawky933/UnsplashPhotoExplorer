@@ -13,7 +13,7 @@ final class PhotoDetailMapper {
         return PhotoDetail(
             url: responseObject.urls.raw,
             description: responseObject.description,
-            authorID: responseObject.user.id,
+            userName: responseObject.user.username,
             authorName: responseObject.user.name
         )
     }

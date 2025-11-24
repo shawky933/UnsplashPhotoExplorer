@@ -6,30 +6,30 @@
 //
 
 protocol AuthorLikesLoader {
-    func isAuthorLiked(authorID: String) -> Bool
+    func isAuthorLiked(userName: String) -> Bool
     func getLikedAuthors() -> [String]
 }
 
 protocol AuthorLikesSaver {
-    func setAuthorLiked(_ liked: Bool, authorID: String)
+    func setAuthorLiked(_ liked: Bool, userName: String)
 }
 
 final class AuthorLikesInMemoryStore: AuthorLikesLoader, AuthorLikesSaver {
     private var likedAuthors: Set<String> = []
 
-    func isAuthorLiked(authorID: String) -> Bool {
-        likedAuthors.contains(authorID)
+    func isAuthorLiked(userName: String) -> Bool {
+        likedAuthors.contains(userName)
     }
 
     func getLikedAuthors() -> [String] {
         Array(likedAuthors)
     }
 
-    func setAuthorLiked(_ liked: Bool, authorID: String) {
+    func setAuthorLiked(_ liked: Bool, userName: String) {
         if liked {
-            likedAuthors.insert(authorID)
+            likedAuthors.insert(userName)
         } else {
-            likedAuthors.remove(authorID)
+            likedAuthors.remove(userName)
         }
     }
 }

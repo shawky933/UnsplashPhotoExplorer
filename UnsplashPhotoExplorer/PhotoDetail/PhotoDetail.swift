@@ -10,6 +10,6 @@ import Foundation
 struct PhotoDetail {
     let url: URL
     let description: String?
-    let authorID: String
+    let userName: String
     let authorName: String
 }

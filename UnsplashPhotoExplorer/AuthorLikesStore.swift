@@ -7,6 +7,7 @@
 
 protocol AuthorLikesLoader {
     func isAuthorLiked(authorID: String) -> Bool
+    func getLikedAuthors() -> [String]
 }
 
 protocol AuthorLikesSaver {
@@ -18,6 +19,10 @@ final class AuthorLikesInMemoryStore: AuthorLikesLoader, AuthorLikesSaver {
 
     func isAuthorLiked(authorID: String) -> Bool {
         likedAuthors.contains(authorID)
+    }
+
+    func getLikedAuthors() -> [String] {
+        Array(likedAuthors)
     }
 
     func setAuthorLiked(_ liked: Bool, authorID: String) {

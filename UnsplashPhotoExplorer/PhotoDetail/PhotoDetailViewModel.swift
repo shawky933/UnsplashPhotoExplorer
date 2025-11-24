@@ -7,12 +7,6 @@
 
 import Foundation
 
-struct PhotoDetail {
-    let url: URL
-    let description: String?
-    let authorName: String
-}
-
 @Observable
 final class PhotoDetailViewModel {
     private let loader: PhotoDetailLoader

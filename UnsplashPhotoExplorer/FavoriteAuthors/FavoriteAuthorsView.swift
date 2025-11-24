@@ -6,17 +6,23 @@
 //
 
 import SwiftUI
+import WebKit
 
 struct FavoriteAuthorsView: View {
 
     @Environment(FavoriteAuthorsViewModel.self) private var viewModel
+    @State private var selectedAuthor: String?
 
     var body: some View {
-        NavigationStack {
-            List(viewModel.likedAuthors, id: \.userName) { author in
+        NavigationSplitView {
+            List(viewModel.likedAuthors, id: \.userName, selection: $selectedAuthor) { author in
                 Text(author.name)
             }
             .navigationTitle("Liked Authors")
+        } detail: {
+            if #available(iOS 26.0, *), let selectedAuthor {
+                WebView(url: URL(string: "https://unsplash.com/@\(selectedAuthor)")!)
+            }
         }
         .onAppear {
             viewModel.loadLikedAuthors()

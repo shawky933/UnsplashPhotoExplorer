@@ -22,7 +22,7 @@ struct PhotoDetailView: View {
                 ProgressView()
             case .loaded:
                 VStack(alignment: .leading) {
-                    photo(url: viewModel.url)
+                    photo(url: viewModel.url, placeholderUrl: viewModel.placeholderUrl)
                     Spacer()
                     details(
                         description: viewModel.description,
@@ -43,14 +43,25 @@ struct PhotoDetailView: View {
     }
 
     // MARK: - Helpers
-    private func photo(url: URL?) -> some View {
+    private func photo(url: URL?, placeholderUrl: URL?) -> some View {
         GeometryReader { proxy in
             KFImage(url)
-                .placeholder {
-                    Rectangle()
-                        .fill(.gray.opacity(0.3))
+                .placeholder { progress in
+                    KFImage(placeholderUrl)
+                        .placeholder {
+                            Rectangle()
+                                .fill(.gray.opacity(0.3))
+                                .overlay {
+                                    ProgressView()
+                                }
+                        }
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .blur(radius: 5)
                         .overlay {
-                            ProgressView()
+                            ProgressView(value: progress.fractionCompleted)
+                                .tint(.gray)
+                                .frame(width: proxy.size.width * 0.8)
                         }
                 }
                 .resizable()

@@ -16,6 +16,7 @@ final class PhotoDetailViewModel {
 
     var state: State = .initial
     var url: URL?
+    var placeholderUrl: URL?
     var description: String?
     var authorName: String = ""
     var isFavorite = false
@@ -36,6 +37,7 @@ final class PhotoDetailViewModel {
             state = .loading
             let photoDetails = try await loader.loadPhotoDetails(id: id)
             url = photoDetails.url
+            placeholderUrl = photoDetails.thumbUrl
             description = photoDetails.description
             authorName = photoDetails.authorName
             userName = photoDetails.userName

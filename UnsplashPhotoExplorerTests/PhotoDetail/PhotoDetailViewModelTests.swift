@@ -46,6 +46,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A beautiful photo",
             userName: "john_doe",
             authorName: "John Doe"
@@ -62,11 +63,13 @@ struct PhotoDetailViewModelTests {
         let likesLoader = AuthorLikesLoaderSpy()
         let likesSaver = AuthorLikesSaverSpy()
         let expectedURL = URL(string: "https://example.com/photo.jpg")!
+        let expectedThumbURL = URL(string: "https://example.com/thumb.jpg")!
         let expectedDescription = "A beautiful photo"
         let expectedUserName = "john_doe"
         let expectedAuthorName = "John Doe"
         loader.photoDetailToLoad = PhotoDetail(
             url: expectedURL,
+            thumbUrl: expectedThumbURL,
             description: expectedDescription,
             userName: expectedUserName,
             authorName: expectedAuthorName
@@ -86,6 +89,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A photo",
             userName: "user",
             authorName: "User"
@@ -120,6 +124,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A photo",
             userName: "john_doe",
             authorName: "John Doe"
@@ -139,6 +144,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A photo",
             userName: "john_doe",
             authorName: "John Doe"
@@ -157,6 +163,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A photo",
             userName: "john_doe",
             authorName: "John Doe"
@@ -176,6 +183,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A photo",
             userName: "john_doe",
             authorName: "John Doe"
@@ -195,6 +203,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A photo",
             userName: "john_doe",
             authorName: "John Doe"
@@ -217,6 +226,7 @@ struct PhotoDetailViewModelTests {
         let likesSaver = AuthorLikesSaverSpy()
         loader.photoDetailToLoad = PhotoDetail(
             url: URL(string: "https://example.com/photo.jpg")!,
+            thumbUrl: URL(string: "https://example.com/thumb.jpg")!,
             description: "A photo",
             userName: "john_doe",
             authorName: "John Doe"
@@ -269,3 +279,4 @@ struct PhotoDetailViewModelTests {
         }
     }
 }
+

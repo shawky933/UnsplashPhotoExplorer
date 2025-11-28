@@ -12,6 +12,7 @@ final class PhotoDetailMapper {
         let responseObject = try JSONDecoder().decode(PhotoDetailResponse.self, from: data)
         return PhotoDetail(
             url: responseObject.urls.raw,
+            thumbUrl: responseObject.urls.thumb,
             description: responseObject.description,
             userName: responseObject.user.username,
             authorName: responseObject.user.name

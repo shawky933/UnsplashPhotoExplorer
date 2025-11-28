@@ -15,6 +15,7 @@ struct PhotoDetailResponse: Decodable {
 
     struct PhotoDetailURLs: Decodable {
         let raw: URL
+        let thumb: URL
     }
 
     struct PhotoDetailUser: Decodable {

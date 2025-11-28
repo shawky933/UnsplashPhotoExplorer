@@ -94,6 +94,7 @@ struct PhotoDetailLoaderTests {
     ) -> (model: PhotoDetail, json: [String: Any]) {
         let model = PhotoDetail(
             url: URL(string: url)!,
+            thumbUrl: URL(string: url)!,
             description: description,
             userName: userName,
             authorName: authorName
@@ -102,7 +103,8 @@ struct PhotoDetailLoaderTests {
             "id": id,
             "description": description as Any,
             "urls": [
-                "raw": url
+                "raw": url,
+                "thumb": url
             ],
             "user": [
                 "username": userName,
@@ -138,6 +140,7 @@ struct PhotoDetailLoaderTests {
 extension PhotoDetail: @retroactive Equatable {
     public static func == (lhs: PhotoDetail, rhs: PhotoDetail) -> Bool {
         lhs.url == rhs.url &&
+        lhs.thumbUrl == rhs.thumbUrl &&
         lhs.description == rhs.description &&
         lhs.userName == rhs.userName &&
         lhs.authorName == rhs.authorName

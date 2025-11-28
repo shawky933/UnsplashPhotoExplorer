@@ -69,7 +69,7 @@ struct SearchView: View {
                     }
                 }
             }
-            HStack {
+            Group {
                 switch viewModel.loadMoreState {
                 case .loading:
                     ProgressView()
@@ -81,8 +81,10 @@ struct SearchView: View {
                     EmptyView()
                 }
             }
-            .task {
-                await viewModel.loadMore()
+            .onAppear {
+                Task {
+                    await viewModel.loadMore()
+                }
             }
         }
     }

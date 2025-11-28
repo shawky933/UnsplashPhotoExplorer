@@ -22,13 +22,9 @@ struct PhotoDetailView: View {
                 ProgressView()
             case .loaded:
                 VStack(alignment: .leading) {
-                    photo(url: viewModel.url, placeholderUrl: viewModel.placeholderUrl)
+                    photo
                     Spacer()
-                    details(
-                        description: viewModel.description,
-                        authorName: viewModel.authorName,
-                        isFavorite: viewModel.isFavorite
-                    )
+                    details
                 }
             case .error(let message):
                 Text("Error: \(message)")
@@ -43,11 +39,11 @@ struct PhotoDetailView: View {
     }
 
     // MARK: - Helpers
-    private func photo(url: URL?, placeholderUrl: URL?) -> some View {
+    private var photo: some View {
         GeometryReader { proxy in
-            KFImage(url)
+            KFImage(viewModel.url)
                 .placeholder { progress in
-                    KFImage(placeholderUrl)
+                    KFImage(viewModel.placeholderUrl)
                         .placeholder {
                             Rectangle()
                                 .fill(.gray.opacity(0.3))
@@ -70,12 +66,12 @@ struct PhotoDetailView: View {
         }
     }
 
-    private func details(description: String?, authorName: String, isFavorite: Bool) -> some View {
+    private var details: some View {
         VStack(alignment: .leading) {
-            Text(description ?? "No Description")
-            Button(authorName, systemImage: isFavorite ? "heart.fill" : "heart") {
+            Text(viewModel.description ?? "No Description")
+            Button(viewModel.authorName, systemImage: viewModel.isFavorite ? "heart.fill" : "heart") {
                 viewModel.toggleFavorite()
-            }.tint(isFavorite ? .pink : .gray)
+            }.tint(viewModel.isFavorite ? .pink : .gray)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()

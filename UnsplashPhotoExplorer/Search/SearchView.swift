@@ -11,7 +11,7 @@ import SwiftUI
 struct SearchView: View {
 
     @Binding var selectedPhotoID: String?
-    @Environment(SearchViewModel.self) private var viewModel
+    @State var viewModel: SearchViewModel
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -88,9 +88,5 @@ struct SearchView: View {
             }
         }
     }
-}
-
-#Preview {
-    SearchView(selectedPhotoID: .constant(nil))
 }
 

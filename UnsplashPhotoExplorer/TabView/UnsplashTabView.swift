@@ -14,8 +14,11 @@ struct UnsplashTabView: View {
     var body: some View {
         TabView {
             Tab("Search", systemImage: "magnifyingglass") {
-                SearchWithDetailsView(photoDetailViewModel: viewModel.photoDetailViewModel)
-                    .toolbarVisibility(viewModel.isFavoriteAuthorsTabVisible ? .visible : .hidden, for: .tabBar)
+                SearchWithDetailsView(
+                    searchViewModel: viewModel.searchViewModel,
+                    photoDetailViewModel: viewModel.photoDetailViewModel
+                )
+                .toolbarVisibility(viewModel.isFavoriteAuthorsTabVisible ? .visible : .hidden, for: .tabBar)
             }
 
             if viewModel.isFavoriteAuthorsTabVisible {

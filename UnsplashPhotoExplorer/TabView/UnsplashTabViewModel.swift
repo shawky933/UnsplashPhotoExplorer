@@ -11,6 +11,7 @@ import Foundation
 final class UnsplashTabViewModel {
     private let authorLikesLoader: AuthorLikesLoader
     let favoriteAuthorsViewModel: FavoriteAuthorsViewModel
+    let searchViewModel: SearchViewModel
     let photoDetailViewModel: PhotoDetailViewModel
 
     var isFavoriteAuthorsTabVisible: Bool {
@@ -20,10 +21,12 @@ final class UnsplashTabViewModel {
     init(
         authorLikesLoader: AuthorLikesLoader,
         favoriteAuthorsViewModel: FavoriteAuthorsViewModel,
+        searchViewModel: SearchViewModel,
         photoDetailViewModel: PhotoDetailViewModel
     ) {
         self.authorLikesLoader = authorLikesLoader
         self.favoriteAuthorsViewModel = favoriteAuthorsViewModel
+        self.searchViewModel = searchViewModel
         self.photoDetailViewModel = photoDetailViewModel
     }
 }

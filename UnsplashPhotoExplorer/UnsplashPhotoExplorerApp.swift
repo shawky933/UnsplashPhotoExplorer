@@ -13,14 +13,13 @@ struct UnsplashPhotoExplorerApp: App {
     private let client = URLSessionHTTPClient()
     private let authorLikesInMemoryStore = AuthorLikesInMemoryStore()
 
-    @State private var searchViewModel: SearchViewModel
     @State private var tabViewModel: UnsplashTabViewModel
 
     init() {
-        searchViewModel = SearchViewModel(loader: RemoteSearchLoader(url: URLBuilder.search(_:_:), client: client))
         tabViewModel = UnsplashTabViewModel(
             authorLikesLoader: authorLikesInMemoryStore,
             favoriteAuthorsViewModel: FavoriteAuthorsViewModel(authorLikesLoader: authorLikesInMemoryStore),
+            searchViewModel: SearchViewModel(loader: RemoteSearchLoader(url: URLBuilder.search(_:_:), client: client)),
             photoDetailViewModel: PhotoDetailViewModel(
                 loader: RemotePhotoDetailLoader(url: URLBuilder.photo(_:), client: client),
                 authorLikesLoader: authorLikesInMemoryStore,
@@ -32,7 +31,6 @@ struct UnsplashPhotoExplorerApp: App {
     var body: some Scene {
         WindowGroup {
             UnsplashTabView()
-                .environment(searchViewModel)
                 .environment(tabViewModel)
         }
     }

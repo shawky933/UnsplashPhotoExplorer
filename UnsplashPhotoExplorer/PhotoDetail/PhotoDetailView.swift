@@ -11,7 +11,7 @@ import SwiftUI
 struct PhotoDetailView: View {
 
     @Binding var photoID: String?
-    @Environment(PhotoDetailViewModel.self) private var viewModel
+    @State var viewModel: PhotoDetailViewModel
 
     var body: some View {
         Group {
@@ -76,9 +76,4 @@ struct PhotoDetailView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
     }
-}
-
-// MARK: - Preview
-#Preview {
-    PhotoDetailView(photoID: .constant("xg8z_KhSorQ"))
 }

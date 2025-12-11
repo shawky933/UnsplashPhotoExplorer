@@ -20,7 +20,7 @@ struct UnsplashTabView: View {
 
             if viewModel.isFavoriteAuthorsTabVisible {
                 Tab("Liked Authors", systemImage: "heart.fill") {
-                    FavoriteAuthorsView()
+                    FavoriteAuthorsView(viewModel: viewModel.favoriteAuthorsViewModel)
                 }
             }
         }

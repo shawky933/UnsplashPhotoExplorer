@@ -15,7 +15,6 @@ struct UnsplashPhotoExplorerApp: App {
 
     @State private var searchViewModel: SearchViewModel
     @State private var photoDetailViewModel: PhotoDetailViewModel
-    @State private var favoriteAuthorsViewModel: FavoriteAuthorsViewModel
     @State private var tabViewModel: UnsplashTabViewModel
 
     init() {
@@ -25,8 +24,10 @@ struct UnsplashPhotoExplorerApp: App {
             authorLikesLoader: authorLikesInMemoryStore,
             authorLikesSaver: authorLikesInMemoryStore
         )
-        favoriteAuthorsViewModel = FavoriteAuthorsViewModel(authorLikesLoader: authorLikesInMemoryStore)
-        tabViewModel = UnsplashTabViewModel(authorLikesLoader: authorLikesInMemoryStore)
+        tabViewModel = UnsplashTabViewModel(
+            authorLikesLoader: authorLikesInMemoryStore,
+            favoriteAuthorsViewModel: FavoriteAuthorsViewModel(authorLikesLoader: authorLikesInMemoryStore)
+        )
     }
 
     var body: some Scene {
@@ -34,7 +35,6 @@ struct UnsplashPhotoExplorerApp: App {
             UnsplashTabView()
                 .environment(searchViewModel)
                 .environment(photoDetailViewModel)
-                .environment(favoriteAuthorsViewModel)
                 .environment(tabViewModel)
         }
     }

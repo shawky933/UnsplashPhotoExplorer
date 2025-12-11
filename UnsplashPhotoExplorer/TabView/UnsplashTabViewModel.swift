@@ -10,12 +10,14 @@ import Foundation
 @Observable
 final class UnsplashTabViewModel {
     private let authorLikesLoader: AuthorLikesLoader
+    let favoriteAuthorsViewModel: FavoriteAuthorsViewModel
 
     var isFavoriteAuthorsTabVisible: Bool {
         !authorLikesLoader.getLikedAuthors().isEmpty
     }
 
-    init(authorLikesLoader: AuthorLikesLoader) {
+    init(authorLikesLoader: AuthorLikesLoader, favoriteAuthorsViewModel: FavoriteAuthorsViewModel) {
         self.authorLikesLoader = authorLikesLoader
+        self.favoriteAuthorsViewModel = favoriteAuthorsViewModel
     }
 }

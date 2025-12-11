@@ -10,7 +10,7 @@ import WebKit
 
 struct FavoriteAuthorsView: View {
 
-    @Environment(FavoriteAuthorsViewModel.self) private var viewModel
+    @State var viewModel: FavoriteAuthorsViewModel
     @State private var selectedAuthor: String?
 
     var body: some View {
@@ -28,8 +28,4 @@ struct FavoriteAuthorsView: View {
             viewModel.loadLikedAuthors()
         }
     }
-}
-
-#Preview {
-    FavoriteAuthorsView()
 }

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct UnsplashTabView: View {
 
-    @Environment(UnsplashTabViewModel.self) private var viewModel
+    @State var viewModel: UnsplashTabViewModel
 
     var body: some View {
         TabView {

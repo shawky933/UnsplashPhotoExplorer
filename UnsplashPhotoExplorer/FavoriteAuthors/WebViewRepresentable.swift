@@ -37,6 +37,7 @@ struct WebViewRepresentable: UIViewRepresentable {
         let webView = WKWebView()
         webView.navigationDelegate = context.coordinator
         webView.scrollView.bounces = true
+        webView.customUserAgent = "Mozilla/5.0 AppleWebKit Safari Mobile"
 
         // Setup refresh control
         let refreshControl = UIRefreshControl()

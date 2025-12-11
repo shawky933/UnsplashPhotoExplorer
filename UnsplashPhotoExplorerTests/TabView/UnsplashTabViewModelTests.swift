@@ -13,7 +13,7 @@ struct UnsplashTabViewModelTests {
 
     @Test func init_doesNotCallLoader() {
         let loader = AuthorLikesLoaderSpy()
-        _ = UnsplashTabViewModel(authorLikesLoader: loader)
+        _ = makeSUT(authorLikesLoader: loader)
 
         #expect(loader.getLikedAuthorsCalled == false)
     }
@@ -21,7 +21,7 @@ struct UnsplashTabViewModelTests {
     @Test func isFavoriteAuthorsTabVisible_returnsFalseWhenNoLikedAuthors() {
         let loader = AuthorLikesLoaderSpy()
         loader.authorsToReturn = []
-        let sut = UnsplashTabViewModel(authorLikesLoader: loader)
+        let sut = makeSUT(authorLikesLoader: loader)
 
         #expect(sut.isFavoriteAuthorsTabVisible == false)
     }
@@ -31,7 +31,7 @@ struct UnsplashTabViewModelTests {
         loader.authorsToReturn = [
             Author(userName: "user1", name: "Author 1")
         ]
-        let sut = UnsplashTabViewModel(authorLikesLoader: loader)
+        let sut = makeSUT(authorLikesLoader: loader)
 
         #expect(sut.isFavoriteAuthorsTabVisible == true)
     }
@@ -43,12 +43,31 @@ struct UnsplashTabViewModelTests {
             Author(userName: "user2", name: "Author 2"),
             Author(userName: "user3", name: "Author 3")
         ]
-        let sut = UnsplashTabViewModel(authorLikesLoader: loader)
+        let sut = makeSUT(authorLikesLoader: loader)
 
         #expect(sut.isFavoriteAuthorsTabVisible == true)
     }
 
     // MARK: - Helpers
+    private func makeSUT(authorLikesLoader: AuthorLikesLoader) -> UnsplashTabViewModel {
+        let favoriteAuthorsViewModel = FavoriteAuthorsViewModel(authorLikesLoader: authorLikesLoader)
+        let searchViewModel = SearchViewModel(loader: SearchLoaderStub())
+        let photoDetailViewModel = PhotoDetailViewModel(
+            loader: PhotoDetailLoaderStub(),
+            authorLikesLoader: authorLikesLoader,
+            authorLikesSaver: AuthorLikesSaverStub()
+        )
+        let searchWithDetailViewModel = SearchWithDetailsViewModel(
+            searchViewModel: searchViewModel,
+            photoDetailViewModel: photoDetailViewModel
+        )
+        return UnsplashTabViewModel(
+            authorLikesLoader: authorLikesLoader,
+            favoriteAuthorsViewModel: favoriteAuthorsViewModel,
+            searchWithDetailViewModel: searchWithDetailViewModel
+        )
+    }
+
     private class AuthorLikesLoaderSpy: AuthorLikesLoader {
         var getLikedAuthorsCalled = false
         var authorsToReturn: [Author] = []
@@ -61,5 +80,21 @@ struct UnsplashTabViewModelTests {
             getLikedAuthorsCalled = true
             return authorsToReturn
         }
+    }
+
+    private class SearchLoaderStub: SearchLoader {
+        func loadResults(for query: String, page: Int) async throws -> [SearchPhoto] {
+            return []
+        }
+    }
+
+    private class PhotoDetailLoaderStub: PhotoDetailLoader {
+        func loadPhotoDetails(id: String) async throws -> PhotoDetail {
+            throw NSError(domain: "test", code: 0)
+        }
+    }
+
+    private class AuthorLikesSaverStub: AuthorLikesSaver {
+        func setAuthorLiked(_ liked: Bool, author: Author) {}
     }
 }

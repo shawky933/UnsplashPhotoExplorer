@@ -13,7 +13,12 @@ struct SearchWithTermIntent: AppIntent {
     static let description = IntentDescription("Opens the app to the search screen.")
     static let openAppWhenRun: Bool = true
 
+    @Dependency private var searchViewModel: SearchViewModel
+
+    @MainActor
     func perform() async throws -> some IntentResult {
-        .result()
+        searchViewModel.query = "Hello"
+        await searchViewModel.searchPhotos()
+        return .result()
     }
 }

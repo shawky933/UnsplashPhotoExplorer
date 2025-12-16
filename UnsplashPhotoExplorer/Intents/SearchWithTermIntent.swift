@@ -10,14 +10,15 @@ import AppIntents
 struct SearchWithTermIntent: AppIntent {
     static var title: LocalizedStringResource = "Search Unsplash Photos"
 
-    static let description = IntentDescription("Opens the app to the search screen.")
+    static let description = IntentDescription("Opens the app and searches for query.")
     static let openAppWhenRun: Bool = true
 
     @Dependency private var searchViewModel: SearchViewModel
+    @Parameter(title: "Search") var query: String
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        searchViewModel.query = "Hello"
+        searchViewModel.query = query
         await searchViewModel.searchPhotos()
         return .result()
     }

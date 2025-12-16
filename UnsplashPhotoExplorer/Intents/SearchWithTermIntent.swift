@@ -10,7 +10,10 @@ import AppIntents
 struct SearchWithTermIntent: AppIntent {
     static var title: LocalizedStringResource = "Search Unsplash Photos"
 
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        .result(dialog: "Ready to search photos!")
+    static let description = IntentDescription("Opens the app to the search screen.")
+    static let openAppWhenRun: Bool = true
+
+    func perform() async throws -> some IntentResult {
+        .result()
     }
 }

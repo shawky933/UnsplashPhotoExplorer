@@ -13,6 +13,10 @@ struct SearchWithTermIntent: AppIntent {
     static let description = IntentDescription("Opens the app and searches for query.")
     static let openAppWhenRun: Bool = true
 
+    static var parameterSummary: some ParameterSummary {
+        Summary("Search Unsplash for \(\.$query)")
+    }
+
     @Dependency private var searchViewModel: SearchViewModel
     @Parameter(title: "Search") var query: String
 

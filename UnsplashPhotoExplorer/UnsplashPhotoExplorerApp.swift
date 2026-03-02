@@ -11,7 +11,13 @@ import SwiftUI
 @main
 struct UnsplashPhotoExplorerApp: App {
 
-    private let client = URLSessionHTTPClient()
+    private let client: URLSessionHTTPClient = {
+        guard let apiKey = Bundle.main.object(forInfoDictionaryKey: "UnsplashAPIKey") as? String,
+              !apiKey.isEmpty else {
+            fatalError("Missing UnsplashAPIKey — see README.md for setup instructions")
+        }
+        return URLSessionHTTPClient(apiKey: apiKey)
+    }()
     private let authorLikesInMemoryStore = AuthorLikesInMemoryStore()
     @State var searchViewModel: SearchViewModel
 

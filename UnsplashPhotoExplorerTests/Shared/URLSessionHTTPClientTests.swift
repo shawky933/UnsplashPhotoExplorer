@@ -30,7 +30,8 @@ struct URLSessionHTTPClientTests {
     @Test @MainActor func get_setsAuthorizationHeader() async throws {
         let url = URL(string: "https://test-url.com")!
         var receivedRequest: URLRequest?
-        let sut = makeSUT()
+        let expectedKey = "A_KEY"
+        let sut = makeSUT(apiKey: expectedKey)
 
         URLProtocolStub.observeRequests { request in
             receivedRequest = request
@@ -38,7 +39,7 @@ struct URLSessionHTTPClientTests {
 
         _ = try? await sut.get(from: url)
 
-        #expect(receivedRequest?.value(forHTTPHeaderField: "Authorization") == "Client-ID YOUR_UNSPLASH_API_KEY")
+        #expect(receivedRequest?.value(forHTTPHeaderField: "Authorization") == "Client-ID \(expectedKey)")
     }
 
     @Test @MainActor func get_failsOnRequestError() async throws {
@@ -100,12 +101,12 @@ struct URLSessionHTTPClientTests {
     // MARK: - Helpers
 
     @MainActor
-    private func makeSUT(file: StaticString = #filePath, line: UInt = #line) -> HTTPClient {
+    private func makeSUT(apiKey: String = "API_KEY", file: StaticString = #filePath, line: UInt = #line) -> HTTPClient {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [URLProtocolStub.self]
         let session = URLSession(configuration: configuration)
 
-        let sut = URLSessionHTTPClient(session: session)
+        let sut = URLSessionHTTPClient(session: session, apiKey: apiKey)
         return sut
     }
 

@@ -23,13 +23,28 @@
 
 /* Begin PBXFileReference section */
 		F74ECE332ED4F22900B55278 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		F7AA0001AA000001AA0001AA /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		F7C4AEB02F55B3CE0065E479 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 		F7F8F13B2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UnsplashPhotoExplorer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F7F8F1482ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnsplashPhotoExplorerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F7C4AEAF2F55AFA00065E479 /* Exceptions for "UnsplashPhotoExplorer" folder in "UnsplashPhotoExplorer" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F7F8F13A2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F7F8F13D2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F7C4AEAF2F55AFA00065E479 /* Exceptions for "UnsplashPhotoExplorer" folder in "UnsplashPhotoExplorer" target */,
+			);
 			path = UnsplashPhotoExplorer;
 			sourceTree = "<group>";
 		};
@@ -70,6 +85,8 @@
 			isa = PBXGroup;
 			children = (
 				F74ECE332ED4F22900B55278 /* README.md */,
+				F7C4AEB02F55B3CE0065E479 /* CLAUDE.md */,
+				F7AA0001AA000001AA0001AA /* Secrets.xcconfig */,
 				F7F8F13D2ED2EEBD0027ACF2 /* UnsplashPhotoExplorer */,
 				F7F8F14B2ED2EEBF0027ACF2 /* UnsplashPhotoExplorerTests */,
 				F74EF2F42ED482CE00D046A1 /* Frameworks */,
@@ -346,6 +363,7 @@
 		};
 		F7F8F15D2ED2EEBF0027ACF2 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F7AA0001AA000001AA0001AA /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -353,7 +371,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 88NFK473UK;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = UnsplashPhotoExplorer/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Unsplash;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -385,6 +403,7 @@
 		};
 		F7F8F15E2ED2EEBF0027ACF2 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F7AA0001AA000001AA0001AA /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -392,7 +411,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 88NFK473UK;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = UnsplashPhotoExplorer/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Unsplash;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

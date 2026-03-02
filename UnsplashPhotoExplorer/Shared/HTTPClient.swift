@@ -13,16 +13,16 @@ protocol HTTPClient {
 
 final class URLSessionHTTPClient: HTTPClient {
     private let session: URLSession
+    private let apiKey: String
 
-    init(session: URLSession = .shared) {
+    init(session: URLSession = .shared, apiKey: String) {
         self.session = session
+        self.apiKey = apiKey
     }
 
     func get(from url: URL) async throws -> (Data, URLResponse) {
         var request = URLRequest(url: url)
-        // Normally, auth header should be set in a more secure way.
-        // For example by using environment variables or storing it in the backend.
-        request.setValue("Client-ID YOUR_UNSPLASH_API_KEY", forHTTPHeaderField: "Authorization")
+        request.setValue("Client-ID \(apiKey)", forHTTPHeaderField: "Authorization")
         return try await session.data(for: request)
     }
 }

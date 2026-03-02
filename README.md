@@ -10,21 +10,37 @@ The project uses Swift Package Manager (SPM) for dependency management:
 
 Dependencies are automatically resolved by Xcode when you open the project.
 
+## Setup
+
+### API Key (required before building)
+
+The Unsplash API key is **not** included in this repository. You must provide your own:
+
+1. Get a free key at [unsplash.com/developers](https://unsplash.com/developers).
+2. Create `Secrets.xcconfig`:
+   ```
+   UNSPLASH_API_KEY = your_key_here
+   ```
+
+`Secrets.xcconfig` is gitignored and will never be committed. It is referenced as the base configuration for the app target, so the `UNSPLASH_API_KEY` build setting is injected into `Info.plist` at build time and read from the bundle at runtime.
+
 ## Build Instructions
 
 ### Using Xcode
 
-1. **Open the project**:
+1. **Complete the API key setup above** before opening the project.
+
+2. **Open the project**:
    Simply double-click `UnsplashPhotoExplorer.xcodeproj` in Finder.
 
-2. **Wait for dependencies to resolve**:
+3. **Wait for dependencies to resolve**:
    Xcode will automatically fetch and resolve the Kingfisher dependency.
 
-3. **Select a target device or simulator**:
+4. **Select a target device or simulator**:
    - From the Xcode toolbar, select your target device or simulator
    - Minimum iOS version required: 18.0
 
-4. **Build the project**:
+5. **Build the project**:
    - Press `⌘ + B` or select **Product > Build** from the menu
 
 ## Run Instructions
@@ -50,10 +66,6 @@ Dependencies are automatically resolved by Xcode when you open the project.
 
 ## Additional Notes
 
-### API Key Configuration
-
-The application uses the Unsplash API to fetch photos.
-
 ### Architecture
 
 The app follows a clean architecture pattern with:
@@ -64,7 +76,6 @@ The app follows a clean architecture pattern with:
 
 ### Known Limitations
 
-- API key is currently hardcoded
 - Author likes are stored in memory only (not persisted between app launches)
 
 ## Recent Changes

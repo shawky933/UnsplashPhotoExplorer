@@ -45,7 +45,7 @@ UnsplashTabView + UnsplashTabViewModel
 
 **Protocol + Mapper per feature**: Each loader has a protocol (e.g., `SearchLoader`, `PhotoDetailLoader`) and a remote implementation that calls `HTTPClient` and delegates decoding to a `*Mapper` class. Mappers throw typed errors (e.g., `SearchPhotoMapper.Error.rateLimitExceeded` on HTTP 403).
 
-**Shared `HTTPClient`**: `URLSessionHTTPClient` sets the `Authorization: Client-ID <key>` header on every request. The API key is hardcoded in `HTTPClient.swift`.
+**Shared `HTTPClient`**: `URLSessionHTTPClient` sets the `Authorization: Client-ID <key>` header on every request. The API key is read at runtime from `Bundle.main.object(forInfoDictionaryKey: "UnsplashAPIKey")`. The value flows from `Secrets.xcconfig` (gitignored, referenced as the base configuration for the app target) → `UNSPLASH_API_KEY` build setting → `UnsplashPhotoExplorer/Info.plist` (`$(UNSPLASH_API_KEY)`).
 
 **`@Observable` view models**: All view models use the `@Observable` macro. `SearchViewModel` is intentionally a `class` (not `final`) to allow subclassing in tests.
 
@@ -72,4 +72,4 @@ struct SearchLoaderTests {
 - Base URL: `https://api.unsplash.com/`
 - Search endpoint: `/search/photos?query=<q>&page=<n>`
 - Photo detail endpoint: `/photos/<id>`
-- Auth: `Authorization: Client-ID <key>` (set in `URLSessionHTTPClient`)
+- Auth: `Authorization: Client-ID <key>` (set in `URLSessionHTTPClient`, key read from `Info.plist` → `Secrets.xcconfig` via build setting)
